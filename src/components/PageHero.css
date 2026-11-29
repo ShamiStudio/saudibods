@@ -1,0 +1,10 @@
+.page-hero-wrap { padding-top: 16px; }
+.page-hero { position: relative; overflow: hidden; height: 366px; border-radius: 24px; background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; color: #fff; text-align: center; }
+.page-hero__deco { position: absolute; inset: -131px 0 auto; height: 340px; pointer-events: none; }
+.page-hero__deco img { position: absolute; top: 0; width: 313px; height: 340px; }
+.page-hero__deco img:first-child { left: -42px; }
+.page-hero__deco img:last-child { right: -42px; }
+.page-hero__content { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; padding-inline: 16px; }
+.page-hero h1 { font-size: 52px; font-weight: 700; line-height: 1.2; }
+@media (max-width: 1100px) { .page-hero { height: 300px; } .page-hero h1 { font-size: 44px; } }
+@media (max-width: 640px) { .page-hero { height: 220px; border-radius: 16px; } .page-hero h1 { font-size: 32px; } .page-hero__deco img { width: 180px; height: 196px; } .page-hero__deco { inset: -60px 0 auto; } }

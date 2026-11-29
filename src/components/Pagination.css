@@ -1,0 +1,8 @@
+.pagination { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.pagination__num { width: 56px; height: 56px; border-radius: 16px; background: #fff; color: var(--primary-500); font-size: 20px; }
+.pagination__num.is-active { background: var(--gradient-primary); color: #fff; border-radius: 8px; }
+.pagination__arrow { display: inline-flex; }
+.pagination__arrow:disabled { opacity: .4; cursor: default; }
+/* the svg chevron points right: "previous" points right in RTL, left in LTR */
+[dir='ltr'] .pg-prev, [dir='rtl'] .pg-next { transform: scaleX(-1); }
+@media (max-width: 640px) { .pagination__num, .pagination__arrow img { width: 44px; height: 44px; } .pagination__num { border-radius: 12px; font-size: 18px; } }

@@ -1,0 +1,9 @@
+.join-cta-wrap { padding-block: 100px; }
+.join-cta { position: relative; overflow: hidden; min-height: 359px; border-radius: 16px; background: var(--gradient-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 41px; padding: 64px 24px; color: #fff; text-align: center; }
+.join-cta__deco { position: absolute; inset: -131px 0 auto; height: 340px; pointer-events: none; }
+.join-cta__deco img { position: absolute; top: 0; width: 313px; height: 340px; }
+.join-cta__deco img:first-child { left: -42px; }
+.join-cta__deco img:last-child { right: -42px; }
+.join-cta h2 { position: relative; font-size: 42px; font-weight: 700; line-height: 48px; letter-spacing: -1.05px; }
+.join-cta__btn { position: relative; font-size: 20px; }
+@media (max-width: 640px) { .join-cta-wrap { padding-block: 64px; } .join-cta { min-height: 260px; gap: 28px; } .join-cta h2 { font-size: 28px; line-height: 36px; } }

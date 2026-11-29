@@ -1,0 +1,8 @@
+.nf { padding-block: 32px 100px; }
+.nf__card { position: relative; overflow: hidden; border-radius: 16px; background: var(--bg-section); padding: 100px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+.nf__card .logo-deco { top: -129px; }
+.nf__code { position: relative; font-size: 120px; font-weight: 700; line-height: 1; background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nf__card h1 { position: relative; font-size: 36px; font-weight: 700; color: var(--primary-500); }
+.nf__desc { position: relative; max-width: 520px; font-size: 18px; line-height: 1.6; color: var(--text-secondary); }
+.nf__actions { position: relative; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+@media (max-width: 640px) { .nf__card { padding: 64px 16px; } .nf__code { font-size: 84px; } .nf__card h1 { font-size: 26px; } }

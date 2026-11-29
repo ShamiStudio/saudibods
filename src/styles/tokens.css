@@ -1,0 +1,37 @@
+/* Majalis Tokens — synced from Figma variables (Saudi Bods Final 2026) */
+:root {
+  --primary-50: #eef4fb;
+  --primary-500: #1a5190;
+  --primary-600: #134074;
+  --primary-light: #236dc2;
+  --gradient-primary: linear-gradient(180deg, #236dc2 0%, #1a5190 100%);
+  --gradient-footer: linear-gradient(180deg, #2268ba 0%, #1a5190 100%);
+  --gradient-topbar: linear-gradient(90deg, #1b569a 0%, #1d66b9 21.9%, #206abf 41.4%, #367ccd 58.4%, #1069d0 81%, #0658b8 100%);
+
+  --neutral-white: #ffffff;
+  --neutral-100: #ffffff;
+  --neutral-200: #e6e6e6;
+  --neutral-800: #333333;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --bg-neutral: #f8f8f8;
+  --bg-soft: #f7f7f7;
+  --bg-section: #fafafa;
+  --btn-gray: #f2f2f2;
+  --stroke: #ced4da;
+  --stroke-light: #e0e4eb;
+  --white-24: rgba(255, 255, 255, 0.24);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-btn: 10px;
+  --radius-card: 16px;
+  --shadow-card: 0 2px 6px rgba(26, 33, 61, 0.06);
+  --shadow-float: 0 54px 32px rgba(205, 205, 205, 0.16);
+
+  --font: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --container: 1440px;
+  --gutter: 64px;
+}
+@media (max-width: 1100px) { :root { --gutter: 32px; } }
+@media (max-width: 640px) { :root { --gutter: 16px; } }
