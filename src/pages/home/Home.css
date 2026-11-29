@@ -60,14 +60,14 @@
 .event-card { flex: 0 0 401px; scroll-snap-align: start; padding: 16px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
 .event-card__img { position: relative; height: 263px; border-radius: 8px; }
 .event-card__img > img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
-.event-card__date { position: absolute; inset-inline-start: -16px; top: -30px; width: 80px; height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--gradient-primary); color: #fff; border-start-start-radius: 16.5px; border-end-end-radius: 17.6px; }
-.event-card__date strong { font-size: 32px; font-weight: 700; line-height: 31px; }
-.event-card__date span { font-size: 16px; line-height: 28px; }
+.event-card__date { position: absolute; inset-inline-start: -14px; top: -14px; width: 80px; height: 84px; padding: 17.6px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--gradient-primary); color: #fff; border-start-start-radius: 16.5px; border-end-end-radius: 17.6px; overflow: hidden; z-index: 1; }
+.event-card__date strong { font-size: 32px; font-weight: 700; line-height: 31.43px; margin-bottom: -6.29px; white-space: nowrap; }
+.event-card__date span { font-size: 16px; font-weight: 400; line-height: 28.29px; white-space: nowrap; }
 .event-card__chips { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; }
 .chip { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px; border-radius: 8px; background: var(--bg-soft); color: var(--primary-500); font-size: 14px; line-height: 1.01; white-space: nowrap; }
 .event-card__title { font-size: 20px; font-weight: 600; line-height: 28px; color: var(--primary-500); max-width: 307px; }
 .event-card__desc { font-size: 14px; line-height: 1.5; color: var(--text-secondary); text-align: justify; }
-.event-card__btn { align-self: flex-start; margin-top: 4px; }
+.event-card__btn { align-self: flex-end; margin-top: 4px; }
 .slider-nav { display: flex; justify-content: center; gap: 16px; }
 .slider-btn { width: 48px; height: 48px; border-radius: 6px; background: #fff; display: inline-flex; align-items: center; justify-content: center; }
 .slider-btn--primary { background: var(--gradient-primary); }
