@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang } from '../../i18n/LanguageContext'
+import { useSwipe } from '../../hooks/useSwipe'
 import PersonCard from '../../components/PersonCard'
 import { newsDetail as d } from '../../content/news'
 import { people } from '../../content/people'
@@ -10,6 +11,7 @@ import './NewsDetails.css'
 export default function NewsDetails() {
   const { pick, lang } = useLang()
   const [start, setStart] = useState(0)
+  const swipe = useSwipe(() => setStart((start + 1) % people.length), () => setStart((start - 1 + people.length) % people.length))
   return (
     <>
       <nav className="breadcrumb" aria-label="breadcrumb">
@@ -50,7 +52,7 @@ export default function NewsDetails() {
 
       <section className="container nd-related">
         <h2 className="section-title">{pick(d.relatedTitle)}</h2>
-        <div className="nd-related__grid">
+        <div className="nd-related__grid swipeable" {...swipe}>
           {[...people.slice(start), ...people.slice(0, start)].map((p) => <PersonCard key={p.id} p={p} />)}
         </div>
         <div className="slider-nav">

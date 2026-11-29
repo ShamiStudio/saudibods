@@ -32,7 +32,9 @@
 
 @media (max-width: 1100px) {
   .nd-hero-img { height: 420px; }
-  .nd-related__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nd-related__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 16px; padding-bottom: 8px; touch-action: auto !important; }
+  .nd-related__grid::-webkit-scrollbar { display: none; }
+  .nd-related__grid > * { flex: 0 0 300px; scroll-snap-align: start; }
 }
 @media (max-width: 640px) {
   .nd-head__inner { padding-block: 48px 32px; gap: 40px; }
@@ -43,7 +45,7 @@
   .nd-body p { font-size: 17px; }
   .nd-body p.is-lead { font-size: 19px; }
   .nd-related { padding-block: 64px; }
-  .nd-related__grid { grid-template-columns: 1fr; }
+  .nd-related__grid > * { flex-basis: 82%; }
   .breadcrumb__inner { font-size: 14px; overflow: hidden; white-space: nowrap; }
   .breadcrumb__current { overflow: hidden; text-overflow: ellipsis; }
 }

@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
+import { useDragScroll } from '../../hooks/useDragScroll'
 import { useLang } from '../../i18n/LanguageContext'
 import PageHero from '../../components/PageHero'
 import { mp, panels, sidebar, type PanelId } from '../../content/membership'
@@ -233,11 +234,15 @@ export default function Membership() {
   const [tab, setTab] = useState(1)
   const [company, setCompany] = useState('0')
   const [panel, setPanel] = useState<PanelId>('compensation')
+  const tabsRef = useRef<HTMLDivElement>(null)
+  const sideRef = useRef<HTMLElement>(null)
+  useDragScroll(tabsRef)
+  useDragScroll(sideRef)
   return (
     <>
       <PageHero title={pick(mp.title)}><p className="page-hero__sub">{pick(mp.sub)}</p></PageHero>
       <div className="mp-tabs">
-        <div className="container mp-tabs__inner" role="tablist">
+        <div className="container mp-tabs__inner drag-scroll" role="tablist" ref={tabsRef}>
           {mp.tabs.map((t, i) => (
             <button key={i} role="tab" aria-selected={tab === i} className={`mp-tab${tab === i ? ' is-active' : ''}`} onClick={() => setTab(i)}>{pick(t)}</button>
           ))}
@@ -260,7 +265,7 @@ export default function Membership() {
       <div className="container mp-body">
         {company === '' ? <Landing /> : (
           <>
-            <aside className="mp-side">
+            <aside className="mp-side drag-scroll" ref={sideRef}>
               {sidebar.map((s, i) => (
                 <div key={s.id}>
                   {i > 0 && <hr />}

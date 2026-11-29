@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
+import { useDragScroll } from '../../hooks/useDragScroll'
 import { useLang } from '../../i18n/LanguageContext'
 import PageHero from '../../components/PageHero'
 import '../calendar/Calendar.css'
@@ -271,11 +272,13 @@ function Compensation() {
 export default function Data() {
   const { pick } = useLang()
   const [tab, setTab] = useState(0)
+  const tabsRef = useRef<HTMLDivElement>(null)
+  useDragScroll(tabsRef)
   return (
     <>
       <PageHero title={pick(t.title)}><p className="page-hero__sub">{pick(t.sub)}</p></PageHero>
       <div className="mp-tabs">
-        <div className="container mp-tabs__inner" role="tablist">
+        <div className="container mp-tabs__inner drag-scroll" role="tablist" ref={tabsRef}>
           {t.tabs.map((x, i) => <button key={i} role="tab" aria-selected={tab === i} className={`mp-tab${tab === i ? ' is-active' : ''}`} onClick={() => setTab(i)}>{pick(x)}</button>)}
         </div>
       </div>

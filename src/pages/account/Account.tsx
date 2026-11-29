@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
+import { useDragScroll } from '../../hooks/useDragScroll'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useLang } from '../../i18n/LanguageContext'
 import NewsCard from '../../components/NewsCard'
@@ -199,11 +200,13 @@ export default function Account() {
   const { pick } = useLang()
   const [params, setParams] = useSearchParams()
   const tab = (params.get('tab') as (typeof tabs)[number]['id']) || 'subscription'
+  const tabsRef = useRef<HTMLDivElement>(null)
+  useDragScroll(tabsRef)
   const set = (id: string) => { params.set('tab', id); setParams(params, { replace: true }) }
   return (
     <>
       <div className="acc-tabs">
-        <div className="container acc-tabs__inner" role="tablist">
+        <div className="container acc-tabs__inner drag-scroll" role="tablist" ref={tabsRef}>
           {tabs.map((x) => (
             <button key={x.id} role="tab" aria-selected={tab === x.id} className={`mp-tab acc-tab${tab === x.id ? ' is-active' : ''}`} onClick={() => set(x.id)}>{pick(x.label)}</button>
           ))}

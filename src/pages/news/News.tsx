@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang } from '../../i18n/LanguageContext'
+import { useSwipe } from '../../hooks/useSwipe'
 import NewsCard, { readTime } from '../../components/NewsCard'
 import Pagination from '../../components/Pagination'
 import { newsList, newsSlides, type NewsItem } from '../../content/news'
@@ -42,6 +43,7 @@ export default function News() {
   const [page, setPage] = useState(1)
   const n = newsSlides.length
   const order = [(active - 1 + n) % n, active, (active + 1) % n]
+  const swipe = useSwipe(() => setActive((active + 1) % n), () => setActive((active - 1 + n) % n))
   return (
     <>
       <section className="news-featured-sec">
@@ -56,7 +58,7 @@ export default function News() {
             </button>
           </div>
         </div>
-        <div className="news-slides">
+        <div className="news-slides swipeable" {...swipe}>
           {order.map((i, pos) => <Slide key={`${i}-${pos}`} item={newsSlides[i]} active={pos === 1} />)}
         </div>
       </section>

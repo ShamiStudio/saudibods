@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { useDragScroll } from '../../hooks/useDragScroll'
 import { Link } from 'react-router-dom'
 import { useLang } from '../../i18n/LanguageContext'
 import PageHero from '../../components/PageHero'
@@ -9,6 +10,8 @@ import './Library.css'
 export default function Library() {
   const { pick } = useLang()
   const [active, setActive] = useState('articles')
+  const tabsRef = useRef<HTMLDivElement>(null)
+  useDragScroll(tabsRef)
   const cat = libCategories.find((x) => x.id === active)!
   return (
     <>
@@ -16,7 +19,7 @@ export default function Library() {
         <p className="page-hero__sub">{pick(c.subtitle)}</p>
       </PageHero>
 
-      <div className="container lib-tabs" role="tablist">
+      <div className="container lib-tabs drag-scroll" role="tablist" ref={tabsRef}>
         {libCategories.map((x) => (
           <button key={x.id} role="tab" aria-selected={x.id === active} className={`lib-tab${x.id === active ? ' is-active' : ''}`} onClick={() => setActive(x.id)}>
             <img loading="lazy" decoding="async" src={x.id === active && x.activeIcon ? x.activeIcon : x.icon} alt="" />

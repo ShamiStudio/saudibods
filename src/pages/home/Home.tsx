@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useDragScroll } from '../../hooks/useDragScroll'
 import { Link } from 'react-router-dom'
 import { useLang } from '../../i18n/LanguageContext'
 import SectionHeading from '../../components/SectionHeading'
@@ -77,9 +78,8 @@ function NewsSection() {
           </div>
         </article>
 
-        <div className="news-list">
-          <div className="news-list__scroll">
-            {news.items.map((n, i) => (
+        <NewsList>
+            {[...news.items, ...news.items].map((n, i) => (
               <article className="card news-card" key={i}>
                 <div className="news-card__top">
                   <span className="news-card__cat">
@@ -105,11 +105,58 @@ function NewsSection() {
                 </div>
               </article>
             ))}
-          </div>
-          <div className="news-list__track" aria-hidden><span /></div>
-        </div>
+        </NewsList>
       </div>
     </section>
+  )
+}
+
+/** Vertical scroller with a custom, draggable progress thumb (design's blue track). */
+function NewsList({ children }: { children: React.ReactNode }) {
+  const scroller = useRef<HTMLDivElement>(null)
+  const track = useRef<HTMLDivElement>(null)
+  const [thumb, setThumb] = useState({ h: 40, y: 0 })
+  const sync = useCallback(() => {
+    const el = scroller.current, tr = track.current
+    if (!el || !tr) return
+    const ratio = el.clientHeight / el.scrollHeight
+    const h = Math.max(ratio * tr.clientHeight, 40)
+    const max = el.scrollHeight - el.clientHeight
+    const y = max > 0 ? (el.scrollTop / max) * (tr.clientHeight - h) : 0
+    setThumb({ h: ratio >= 1 ? tr.clientHeight : h, y })
+  }, [])
+  useEffect(() => {
+    sync()
+    const ro = new ResizeObserver(sync)
+    if (scroller.current) ro.observe(scroller.current)
+    return () => ro.disconnect()
+  }, [sync])
+  const dragThumb = (e: React.PointerEvent) => {
+    const el = scroller.current, tr = track.current
+    if (!el || !tr) return
+    e.preventDefault()
+    const startY = e.clientY, startTop = el.scrollTop
+    const scale = (el.scrollHeight - el.clientHeight) / (tr.clientHeight - thumb.h || 1)
+    const move = (ev: PointerEvent) => { el.scrollTop = startTop + (ev.clientY - startY) * scale }
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up) }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+  }
+  const jump = (e: React.MouseEvent) => {
+    const el = scroller.current, tr = track.current
+    if (!el || !tr || e.target !== tr) return
+    const r = tr.getBoundingClientRect()
+    el.scrollTo({ top: ((e.clientY - r.top) / r.height) * el.scrollHeight - el.clientHeight / 2, behavior: 'smooth' })
+  }
+  return (
+    <div className="news-list">
+      <div className="news-list__scroll" ref={scroller} onScroll={sync} tabIndex={0} aria-label="news list">
+        {children}
+      </div>
+      <div className="news-list__track" ref={track} onClick={jump} aria-hidden>
+        <span style={{ height: thumb.h, transform: `translateY(${thumb.y}px)` }} onPointerDown={dragThumb} />
+      </div>
+    </div>
   )
 }
 
@@ -147,6 +194,7 @@ export function EventCard({ e }: { e: (typeof events.items)[number] }) {
 function EventsSection() {
   const { pick, dir } = useLang()
   const track = useRef<HTMLDivElement>(null)
+  useDragScroll(track)
   const scroll = (forward: boolean) => {
     const el = track.current
     if (!el) return
@@ -162,7 +210,7 @@ function EventsSection() {
           <ViewAll to="/calendar" />
         </div>
       </div>
-      <div className="home-events__track" ref={track}>
+      <div className="home-events__track drag-scroll" ref={track}>
         {events.items.map((e, i) => <EventCard e={e} key={i} />)}
       </div>
       <div className="slider-nav">
