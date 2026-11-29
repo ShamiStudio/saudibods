@@ -18,6 +18,8 @@ const Profile = lazy(() => import('./pages/guide/Profile'))
 const GuideForm = lazy(() => import('./pages/guide/GuideForm'))
 const Library = lazy(() => import('./pages/library/Library'))
 const LibraryDoc = lazy(() => import('./pages/library/LibraryDoc'))
+const Advisory = lazy(() => import('./pages/services/Advisory'))
+const Channels = lazy(() => import('./pages/services/Channels'))
 const Plans = lazy(() => import('./pages/plans/Plans'))
 const SignIn = lazy(() => import('./pages/auth/Auth').then((m) => ({ default: m.SignIn })))
 const SignUp = lazy(() => import('./pages/auth/Auth').then((m) => ({ default: m.SignUp })))
@@ -62,6 +64,8 @@ export default function App() {
             <Route path="/sign-up" element={<SignUp />} />
             <Route path="/sign-in" element={<SignIn />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/advisory" element={<Advisory />} />
+            <Route path="/channels" element={<Channels />} />
             <Route path="/tools" element={<Tools />} />
             <Route path="/membership" element={<Membership />} />
             <Route path="/account" element={<Account />} />

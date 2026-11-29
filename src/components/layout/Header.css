@@ -7,7 +7,7 @@
 .topbar__social { display: flex; align-items: center; gap: 16px; }
 
 .navbar { background: #fff; }
-.navbar__inner { display: flex; align-items: center; gap: 24px; height: 94px; }
+.navbar__inner { display: flex; align-items: center; gap: 20px; height: 94px; }
 .logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .logo__mark { width: 50px; height: 54px; }
 .logo__divider { width: 1.5px; height: 31px; background: var(--primary-500); }
@@ -15,24 +15,25 @@
 .logo--white .logo__divider { background: #fff; }
 .logo--white .logo__text { color: #fff; }
 
-.navbar__links { flex: 1; display: flex; align-items: center; justify-content: center; gap: 20px; }
-.navlink { position: relative; padding-block: 10px; font-size: 16px; line-height: 1.5; color: var(--primary-500); white-space: nowrap; }
+.navbar__links { flex: 1; display: flex; align-items: center; justify-content: center; gap: 12px; min-width: 0; }
+.navlink { position: relative; padding-block: 10px; font-size: 15px; line-height: 1.5; color: var(--primary-500); white-space: nowrap; }
 .navlink.is-active { background: var(--gradient-primary); color: #fff; font-weight: 600; border-radius: 8px; padding: 8px; }
 .navlink.is-active::after { display: none; }
 .navbar__actions { display: flex; gap: 8px; flex-shrink: 0; }
-.navbar__btn { width: 120px; padding: 14px 20px; }
-.navbar__btn.btn--outline { padding: 13px 20px; }
+.navbar__btn { min-width: 104px; padding: 12px 16px; }
+.navbar__btn.btn--outline { padding: 11px 16px; }
 
 .navbar__burger { display: none; flex-direction: column; justify-content: center; gap: 6px; width: 32px; height: 32px; margin-inline-start: auto; }
 .navbar__burger span { display: block; height: 2.5px; border-radius: 2px; background: var(--primary-500); }
 
 .mobile-menu { display: none; }
 
-@media (max-width: 1360px) {
-  .navbar__links { gap: 14px; }
-  .navlink { font-size: 15px; }
+@media (max-width: 1400px) {
+  .navbar__links { gap: 6px; }
+  .navlink { font-size: 14px; }
+  .navbar__btn { min-width: 96px; padding-inline: 12px; }
 }
-@media (max-width: 1240px) {
+@media (max-width: 1279px) {
   .navbar__links, .navbar__actions { display: none; }
   .navbar__burger { display: flex; }
   .navbar__inner { height: 80px; }

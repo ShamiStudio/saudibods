@@ -28,3 +28,5 @@
   .site-footer__brand img { width: 64px; height: auto; }
   .site-footer__bottom { flex-direction: column-reverse; align-items: flex-start; }
 }
+.site-footer__contact { flex-wrap: wrap; }
+.site-footer__cr { opacity: .8; margin-inline-start: 8px; white-space: nowrap; }

@@ -9,6 +9,8 @@ export const navItems: { key: DictKey; to: string }[] = [
   { key: 'nav_guide', to: '/guide' },
   { key: 'nav_tools', to: '/tools' },
   { key: 'nav_calendar', to: '/calendar' },
+  { key: 'nav_advisory', to: '/advisory' },
   { key: 'nav_plans', to: '/plans' },
   { key: 'nav_contact', to: '/contact' },
+  { key: 'nav_channels', to: '/channels' },
 ]
