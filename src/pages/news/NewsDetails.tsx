@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
+import { DetailActions } from '../../ui/Actions'
 import { useLang } from '../../i18n/LanguageContext'
 import { useSwipe } from '../../hooks/useSwipe'
 import PersonCard from '../../components/PersonCard'
@@ -10,6 +11,7 @@ import './NewsDetails.css'
 
 export default function NewsDetails() {
   const { pick, lang } = useLang()
+  const { id = '1' } = useParams()
   const [start, setStart] = useState(0)
   const swipe = useSwipe(() => setStart((start + 1) % people.length), () => setStart((start - 1 + people.length) % people.length))
   return (
@@ -40,7 +42,7 @@ export default function NewsDetails() {
           </div>
           <div className="nd-head__meta">
             <span className="tag nd-chip nd-chip--regular"><img loading="lazy" decoding="async" src="/assets/icon-clock-linear.svg" alt="" width={18} height={18} />{readTime(5, lang)}</span>
-            <img loading="lazy" decoding="async" src="/assets/news-actions-lg.svg" alt="" width={69} height={28} />
+            <DetailActions id={`news:${id}`} path={`/news/${id}`} title={pick(d.title)} />
           </div>
         </div>
       </section>

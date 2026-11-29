@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang } from '../../i18n/LanguageContext'
 import PageHero from '../../components/PageHero'
-import Pagination from '../../components/Pagination'
+import Pagination, { rotate } from '../../components/Pagination'
 import { readTime } from '../../components/NewsCard'
 import { calEvents, calendarPage as c } from '../../content/calendar'
 import './Calendar.css'
@@ -21,7 +21,7 @@ export default function Calendar() {
             {calEvents.map((e) => <span key={e.id} className="cal-timeline__dot"><img loading="lazy" decoding="async" src="/assets/logo.svg" alt="" /></span>)}
           </div>
           <div className="cal-items">
-            {calEvents.map((e) => (
+            {rotate(calEvents, page, 1).map((e) => (
               <article key={e.id} className="card cal-item">
                 <div className="cal-item__date"><strong>{e.day}</strong><span>{pick(e.month)}</span></div>
                 <div className="cal-item__top">

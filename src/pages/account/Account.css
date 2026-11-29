@@ -78,3 +78,9 @@
   .acc-stat, .acc-stat--full { width: 100%; min-width: 0; }
 }
 @media (max-width: 640px) { .acc-stat { padding: 12px 16px; gap: 12px; font-size: 17px; } .acc-tick--lg { width: 36px; height: 36px; } }
+.acc-form { display: contents; }
+.acc-soft { transition: background-color .2s, color .2s, transform .15s; }
+.acc-soft:hover { background: var(--primary-50); }
+.acc-soft--danger:hover { background: #fff0ef; }
+.acc-soft.is-done { color: #1f9d61; }
+.acc-sec > .acc-users + .acc-users { padding-top: 24px; border-top: 1px solid var(--neutral-200); }

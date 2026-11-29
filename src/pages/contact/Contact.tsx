@@ -1,4 +1,6 @@
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
+import { useSubmit } from '../../ui/useSubmit'
+import FormDone from '../../ui/FormDone'
 import { useLang } from '../../i18n/LanguageContext'
 import '../../components/form/Form.css'
 import '../auth/Auth.css'
@@ -10,13 +12,13 @@ const t = {
   email: { ar: 'البريد الإلكتروني', en: 'Email' },
   subject: { ar: 'العنوان', en: 'Subject' }, subjectPh: { ar: 'ادخل العنوان', en: 'Enter subject' },
   msg: { ar: 'الرسالة', en: 'Message' }, msgPh: { ar: 'ادخل الرسالة', en: 'Enter your message' },
-  send: { ar: 'إرسال', en: 'Send' }, sent: { ar: 'تم إرسال رسالتك، سنتواصل معك قريباً.', en: 'Your message has been sent. We will get back to you soon.' },
+  send: { ar: 'إرسال', en: 'Send' }, done: { ar: 'شكراً لتواصلك معنا', en: 'Thanks for reaching out' }, sent: { ar: 'تم إرسال رسالتك، سنتواصل معك قريباً.', en: 'Your message has been sent. We will get back to you soon.' },
 }
 
 export default function Contact() {
   const { pick } = useLang()
   const [sent, setSent] = useState(false)
-  const submit = (e: FormEvent) => { e.preventDefault(); setSent(true) }
+  const { loading, onSubmit } = useSubmit(() => setSent(true))
   return (
     <div className="container auth-wrap contact-wrap">
       <section className="auth">
@@ -25,7 +27,8 @@ export default function Contact() {
           <img loading="lazy" decoding="async" src="/assets/auth-pattern.svg" alt="" />
         </div>
         <h1 className="contact-title">{pick(t.title)}</h1>
-        <form className="auth-card" onSubmit={submit}>
+        {sent ? <div className="auth-card"><FormDone title={pick(t.done)} text={pick(t.sent)} onReset={() => setSent(false)} /></div> : (
+        <form className="auth-card" noValidate onSubmit={onSubmit}>
           <div className="auth-row">
             <div className="field">
               <label className="field__label">{pick(t.email)}<span className="req">*</span></label>
@@ -44,9 +47,9 @@ export default function Contact() {
             <label className="field__label">{pick(t.msg)}</label>
             <textarea className="input contact-msg" rows={3} placeholder={pick(t.msgPh)} />
           </div>
-          <button type="submit" className="btn btn--primary auth-submit">{pick(t.send)}</button>
-          {sent && <p className="contact-ok" role="status">{pick(t.sent)}</p>}
+          <button type="submit" className={`btn btn--primary auth-submit${loading ? ' is-loading' : ''}`}>{pick(t.send)}</button>
         </form>
+        )}
       </section>
     </div>
   )

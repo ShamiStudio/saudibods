@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { site } from '../../content/site'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useLang } from '../../i18n/LanguageContext'
 import { navItems } from './navItems'
@@ -46,8 +47,8 @@ export default function Header() {
             </button>
           </div>
           <div className="topbar__social">
-            <a href="#" aria-label="X"><img src="/assets/icon-x.svg" alt="" width={18} height={17} /></a>
-            <a href="#" aria-label="LinkedIn"><img src="/assets/icon-linkedin.svg" alt="" width={18} height={17} /></a>
+            <a href={site.social.x} target="_blank" rel="noopener noreferrer" aria-label="X"><img src="/assets/icon-x.svg" alt="" width={18} height={17} /></a>
+            <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="/assets/icon-linkedin.svg" alt="" width={18} height={17} /></a>
           </div>
         </div>
       </div>

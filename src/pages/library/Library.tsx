@@ -3,6 +3,7 @@ import { useDragScroll } from '../../hooks/useDragScroll'
 import { Link } from 'react-router-dom'
 import { useLang } from '../../i18n/LanguageContext'
 import PageHero from '../../components/PageHero'
+import { SAMPLE_PDF, useDownload } from '../../ui/Actions'
 import { libCategories, libDoc, libFiles, libraryPage as c } from '../../content/library'
 import '../calendar/Calendar.css'
 import './Library.css'
@@ -13,6 +14,7 @@ export default function Library() {
   const tabsRef = useRef<HTMLDivElement>(null)
   useDragScroll(tabsRef)
   const cat = libCategories.find((x) => x.id === active)!
+  const download = useDownload()
   return (
     <>
       <PageHero title={pick(c.title)}>
@@ -52,7 +54,7 @@ export default function Library() {
         <div className="lib-res__bar"><div className="container"><h2>{pick(c.resources)}</h2></div></div>
         <div className="container lib-res__list">
           {libFiles.map((f, i) => (
-            <a key={i} href="#" className="lib-file" download>
+            <a key={i} href={SAMPLE_PDF} className="lib-file" download={f.name} onClick={(e) => { e.preventDefault(); download(f.name) }}>
               <img loading="lazy" decoding="async" src="/assets/lib/pdf.svg" alt="PDF" width={42} height={49} />
               <span className="lib-file__txt"><strong dir="ltr">{f.name}</strong><small dir="ltr">{f.meta}</small></span>
               <span className="lib-file__dl"><img loading="lazy" decoding="async" src="/assets/lib/download.svg" alt="" width={21} height={21} /></span>

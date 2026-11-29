@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
+import { DetailActions } from '../../ui/Actions'
+import { site } from '../../content/site'
 import { useLang } from '../../i18n/LanguageContext'
 import CenterGallery from '../../components/CenterGallery'
 import { calEvents, calendarPage, eventDetail as d } from '../../content/calendar'
@@ -7,6 +9,7 @@ import './EventDetails.css'
 
 export default function EventDetails() {
   const { pick } = useLang()
+  const { id = '1' } = useParams()
   const e = calEvents[0]
   return (
     <>
@@ -29,7 +32,7 @@ export default function EventDetails() {
             <h1>{pick(e.title)}</h1>
             <div className="ev-head__row">
               <div className="ev-head__meta">
-                <img loading="lazy" decoding="async" src="/assets/news-actions-lg.svg" alt="" width={69} height={28} />
+                <DetailActions id={`event:${id}`} path={`/calendar/${id}`} title={pick(e.title)} />
                 <span className="chip ev-loc grad-text"><img loading="lazy" decoding="async" src="/assets/icon-location.svg" alt="" width={20} height={20} /><span>{pick(e.location)}</span></span>
               </div>
             </div>
@@ -41,7 +44,7 @@ export default function EventDetails() {
       <article className="container nd-body ev-body">
         <p className="is-lead ev-lead">{pick(d.lead)}</p>
         {d.body.map((p, i) => <p key={i} className={p.lead ? 'is-lead' : ''}>{pick(p)}</p>)}
-        <a href="#" className="btn btn--primary ev-link">{pick(d.link)}<img loading="lazy" decoding="async" src="/assets/icon-link.svg" alt="" width={24} height={24} /></a>
+        <a href={site.eventUrl} target="_blank" rel="noopener noreferrer" className="btn btn--primary ev-link">{pick(d.link)}<img loading="lazy" decoding="async" src="/assets/icon-link.svg" alt="" width={24} height={24} /></a>
       </article>
     </>
   )

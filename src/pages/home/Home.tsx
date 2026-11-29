@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { SaveButton, ShareButton } from '../../ui/Actions'
 import { useDragScroll } from '../../hooks/useDragScroll'
 import { Link } from 'react-router-dom'
 import { useLang } from '../../i18n/LanguageContext'
@@ -53,7 +54,7 @@ function NewsSection() {
           </span>
           <h3 className="news-featured__title">{pick(f.title)}</h3>
           <p className="news-featured__excerpt">
-            {pick(f.excerpt)} <Link to="/news/1" className="read-more">{t('readMore')}</Link>
+            {pick(f.excerpt)} <Link to="/news/featured" className="read-more">{t('readMore')}</Link>
           </p>
           <div className="news-featured__meta">
             <div className="meta-row">
@@ -68,12 +69,10 @@ function NewsSection() {
               </span>
             </div>
             <div className="news-featured__actions">
-              <button className="icon-btn-plain" aria-label="bookmark">
-                <img loading="lazy" decoding="async" src="/assets/icon-bookmark-btn.svg" alt="" width={36} height={44} />
-              </button>
-              <button className="icon-btn icon-btn--primary" aria-label="share">
-                <img loading="lazy" decoding="async" src="/assets/icon-share-white.svg" alt="" width={26} height={28} />
-              </button>
+              <SaveButton id="news:featured" className="icon-btn-plain" icon={{ src: '/assets/icon-bookmark-btn.svg', on: '/assets/icon-bookmark-btn-on.svg', w: 36, h: 44 }} />
+              <ShareButton path="/news/featured" title={pick(f.title)} className="icon-btn icon-btn--primary">
+                <img decoding="async" src="/assets/icon-share-white.svg" alt="" width={26} height={28} />
+              </ShareButton>
             </div>
           </div>
         </article>
@@ -87,8 +86,8 @@ function NewsSection() {
                     {pick(news.tag)}
                   </span>
                   <div className="news-card__tools">
-                    <button aria-label="bookmark"><img loading="lazy" decoding="async" src="/assets/icon-bookmark.svg" alt="" width={13} height={18} /></button>
-                    <button aria-label="share"><img loading="lazy" decoding="async" src="/assets/icon-share.svg" alt="" width={17} height={18} /></button>
+                    <SaveButton id={`news:h${(i % news.items.length) + 1}`} icon={{ src: '/assets/icon-bookmark.svg', on: '/assets/icon-bookmark-on.svg', w: 13, h: 18 }} />
+                    <ShareButton path={`/news/h${(i % news.items.length) + 1}`} title={pick(n.title)}><img decoding="async" src="/assets/icon-share.svg" alt="" width={17} height={18} /></ShareButton>
                   </div>
                 </div>
                 <h4 className="news-card__title">{pick(n.title)}</h4>
@@ -98,7 +97,7 @@ function NewsSection() {
                     <img loading="lazy" decoding="async" src="/assets/icon-calendar.svg" alt="" width={18} height={18} />
                     {n.date}
                   </span>
-                  <Link to={`/news/${i + 2}`} className="btn btn--sm btn--stroke">
+                  <Link to={`/news/h${(i % news.items.length) + 1}`} className="btn btn--sm btn--stroke">
                     {t('more')}
                     <img loading="lazy" decoding="async" src="/assets/icon-arrow-left-outline.svg" alt="" width={20} height={20} className="flip-ltr" />
                   </Link>

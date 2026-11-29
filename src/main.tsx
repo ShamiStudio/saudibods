@@ -4,13 +4,19 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App'
 import { LanguageProvider } from './i18n/LanguageContext'
+import { ToastProvider } from './ui/Toast'
+import { SavedProvider } from './ui/Saved'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <LanguageProvider>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
+      <ToastProvider>
+        <SavedProvider>
+          <BrowserRouter>
+            <App />
+          </BrowserRouter>
+        </SavedProvider>
+      </ToastProvider>
     </LanguageProvider>
   </StrictMode>,
 )

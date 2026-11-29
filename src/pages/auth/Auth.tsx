@@ -1,7 +1,10 @@
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useLang } from '../../i18n/LanguageContext'
 import { plans } from '../../content/home'
+import { useSubmit } from '../../ui/useSubmit'
+import { useToast } from '../../ui/Toast'
+import Modal from '../../ui/Modal'
 import '../../components/form/Form.css'
 import './Auth.css'
 
@@ -23,6 +26,13 @@ const t = {
   remember: { ar: 'احفظ الدخول', en: 'Save login' },
   forgot: { ar: 'نسيت كلمة المرور؟', en: 'Forgot your password?' },
   mismatch: { ar: 'كلمتا المرور غير متطابقتين', en: 'Passwords do not match' },
+  agree: { ar: 'يرجى الموافقة على الشروط والأحكام', en: 'Please accept the terms and conditions' },
+  created: { ar: 'تم إنشاء حسابك بنجاح، أهلاً بك', en: 'Your account was created. Welcome!' },
+  welcome: { ar: 'تم تسجيل الدخول بنجاح', en: 'Logged in successfully' },
+  resetTitle: { ar: 'استعادة كلمة المرور', en: 'Reset your password' },
+  resetDesc: { ar: 'أدخل بريدك الإلكتروني وسنرسل لك رابطاً لإعادة تعيين كلمة المرور.', en: "Enter your email and we'll send you a link to reset your password." },
+  resetBtn: { ar: 'إرسال الرابط', en: 'Send link' },
+  resetSent: { ar: 'أرسلنا رابط إعادة التعيين إلى بريدك الإلكتروني', en: 'We sent a reset link to your email' },
 }
 
 function PasswordInput({ name, placeholder }: { name: string; placeholder?: string }) {
@@ -72,18 +82,22 @@ export function SignUp() {
   const [plan, setPlan] = useState('basic')
   const [yearly, setYearly] = useState(false)
   const [err, setErr] = useState('')
+  const toast = useToast()
   const p = plans.items.find((x) => x.id === plan)!
   const price = p.free ? pick(p.free) : (yearly ? p.price12 : p.price6)?.toLocaleString('en-US')
-  const submit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const fd = new FormData(e.currentTarget)
-    if (fd.get('password') !== fd.get('confirm')) return setErr(pick(t.mismatch))
-    setErr('')
-    nav('/account?tab=subscription')
-  }
+  const { loading, onSubmit } = useSubmit(
+    () => { toast(pick(t.created)); nav('/account?tab=subscription') },
+    (form) => {
+      const fd = new FormData(form)
+      if (fd.get('password') !== fd.get('confirm')) { setErr(pick(t.mismatch)); return pick(t.mismatch) }
+      setErr('')
+      if (!fd.get('terms')) return pick(t.agree)
+      return null
+    },
+  )
   return (
     <AuthShell mode="up">
-      <form className="auth-card" onSubmit={submit}>
+      <form className="auth-card" noValidate onSubmit={onSubmit}>
         <div className="auth-row">
           <div className="field">
             <label className="field__label">{pick(t.plan)}<span className="req">*</span></label>
@@ -126,8 +140,8 @@ export function SignUp() {
           <PasswordInput name="confirm" />
           {err && <p className="auth-err" role="alert">{err}</p>}
         </div>
-        <label className="auth-check"><input type="checkbox" required />{pick(t.terms)}</label>
-        <button type="submit" className="btn btn--primary auth-submit">{pick(t.signUp)}</button>
+        <label className="auth-check"><input type="checkbox" name="terms" />{pick(t.terms)}</label>
+        <button type="submit" className={`btn btn--primary auth-submit${loading ? ' is-loading' : ''}`}>{pick(t.signUp)}</button>
         <p className="auth-alt">{pick(t.haveAccount)} <Link to="/sign-in">{pick(t.signIn)}</Link></p>
       </form>
     </AuthShell>
@@ -137,9 +151,13 @@ export function SignUp() {
 export function SignIn() {
   const { pick } = useLang()
   const nav = useNavigate()
+  const toast = useToast()
+  const [forgot, setForgot] = useState(false)
+  const { loading, onSubmit } = useSubmit(() => { toast(pick(t.welcome)); nav('/account?tab=profile') })
+  const reset = useSubmit(() => { setForgot(false); toast(pick(t.resetSent)) })
   return (
     <AuthShell mode="in">
-      <form className="auth-card" onSubmit={(e) => { e.preventDefault(); nav('/account?tab=profile') }}>
+      <form className="auth-card" noValidate onSubmit={onSubmit}>
         <div className="field">
           <label className="field__label">{pick(t.email)}<span className="req">*</span></label>
           <div className="input-wrap"><input className="input" type="email" required placeholder="me@email.com" dir="ltr" /><img loading="lazy" decoding="async" src="/assets/icon-mail-input.svg" alt="" className="input-icon input-icon--end" style={{ width: 24, height: 24 }} /></div>
@@ -150,11 +168,21 @@ export function SignIn() {
         </div>
         <div className="auth-between">
           <label className="auth-check"><input type="checkbox" defaultChecked />{pick(t.remember)}</label>
-          <a href="#" className="auth-link">{pick(t.forgot)}</a>
+          <button type="button" className="auth-link" onClick={() => setForgot(true)}>{pick(t.forgot)}</button>
         </div>
-        <button type="submit" className="btn btn--primary auth-submit">{pick(t.signInTitle)}</button>
+        <button type="submit" className={`btn btn--primary auth-submit${loading ? ' is-loading' : ''}`}>{pick(t.signInTitle)}</button>
         <p className="auth-alt">{pick(t.noAccount)} <Link to="/sign-up">{pick(t.signUp)}</Link></p>
       </form>
+      <Modal open={forgot} onClose={() => setForgot(false)} title={pick(t.resetTitle)} size="sm">
+        <form noValidate onSubmit={reset.onSubmit} className="modal__form">
+          <p>{pick(t.resetDesc)}</p>
+          <div className="field">
+            <label className="field__label">{pick(t.email)}<span className="req">*</span></label>
+            <div className="input-wrap"><input className="input" type="email" required placeholder="me@email.com" dir="ltr" /><img loading="lazy" decoding="async" src="/assets/icon-mail-input.svg" alt="" className="input-icon input-icon--end" style={{ width: 24, height: 24 }} /></div>
+          </div>
+          <button type="submit" className={`btn btn--primary auth-submit${reset.loading ? ' is-loading' : ''}`}>{pick(t.resetBtn)}</button>
+        </form>
+      </Modal>
     </AuthShell>
   )
 }

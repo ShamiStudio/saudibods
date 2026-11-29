@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLang } from '../i18n/LanguageContext'
 import type { NewsItem } from '../content/news'
+import { SaveButton, ShareButton } from '../ui/Actions'
 import './NewsCard.css'
 
 export function readTime(min: number, lang: 'ar' | 'en') {
@@ -14,8 +15,8 @@ export default function NewsCard({ item }: { item: NewsItem }) {
       <div className="news-grid-card__img" style={item.imgBg ? { background: item.imgBg } : undefined}>
         <img loading="lazy" decoding="async" src={item.image} alt="" style={item.imgStyle} />
         <div className="news-grid-card__tools">
-          <button aria-label="bookmark"><img loading="lazy" decoding="async" src="/assets/card-bookmark.svg" alt="" width={32} height={32} /></button>
-          <button aria-label="share" className="news-grid-card__share"><img loading="lazy" decoding="async" src="/assets/card-share.svg" alt="" /></button>
+          <SaveButton id={`news:${item.id}`} icon={{ src: '/assets/card-bookmark.svg', on: '/assets/card-bookmark-on.svg', w: 32, h: 32 }} />
+          <ShareButton path={`/news/${item.id}`} title={pick(item.title)} className="news-grid-card__share"><img decoding="async" src="/assets/card-share.svg" alt="" /></ShareButton>
         </div>
       </div>
       <div className="news-grid-card__body">

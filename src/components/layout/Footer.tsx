@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { site } from '../../content/site'
 import { useLang } from '../../i18n/LanguageContext'
 import type { DictKey } from '../../i18n/dict'
 import './Footer.css'
@@ -73,8 +74,8 @@ export default function Footer() {
               <span dir="ltr">info@saudibods.com</span>
             </a>
             <div className="site-footer__social">
-              <a href="#" aria-label="X"><img loading="lazy" decoding="async" src="/assets/footer-x.svg" alt="" width={18} height={17} /></a>
-              <a href="#" aria-label="LinkedIn"><img loading="lazy" decoding="async" src="/assets/footer-linkedin.svg" alt="" width={18} height={17} /></a>
+              <a href={site.social.x} target="_blank" rel="noopener noreferrer" aria-label="X"><img loading="lazy" decoding="async" src="/assets/footer-x.svg" alt="" width={18} height={17} /></a>
+              <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img loading="lazy" decoding="async" src="/assets/footer-linkedin.svg" alt="" width={18} height={17} /></a>
             </div>
           </div>
         </div>

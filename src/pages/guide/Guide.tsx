@@ -3,17 +3,18 @@ import { Link } from 'react-router-dom'
 import { useLang } from '../../i18n/LanguageContext'
 import PageHero from '../../components/PageHero'
 import PersonCard from '../../components/PersonCard'
-import Pagination from '../../components/Pagination'
+import Pagination, { rotate } from '../../components/Pagination'
 import { guidePage as g, guidePeople } from '../../content/guide'
 import '../calendar/Calendar.css'
 import './Guide.css'
 
 export default function Guide() {
-  const { pick } = useLang()
+  const { pick, lang } = useLang()
   const [q, setQ] = useState('')
   const [page, setPage] = useState(1)
-  const list = guidePeople
-    .filter((p) => !q || p.name.ar.includes(q) || p.name.en.toLowerCase().includes(q.toLowerCase()))
+  const query = q.trim().toLowerCase()
+  const list = rotate(guidePeople, query ? 1 : page)
+    .filter((p) => !query || [p.name.ar, p.name.en, p.role.ar, p.role.en].some((v) => v.toLowerCase().includes(query)))
     .map((p) => ({ ...p, image: '/assets/logo.svg', imgStyle: { objectFit: 'contain', padding: '20px 60px' } }))
   return (
     <>
@@ -33,7 +34,13 @@ export default function Guide() {
         <div className="guide-grid">
           {list.map((p) => <PersonCard key={p.id} p={p} />)}
         </div>
-        <Pagination page={page} pages={3} onChange={setPage} />
+        {!list.length && (
+          <div className="acc-empty guide-empty">
+            {lang === 'ar' ? `لا توجد نتائج مطابقة لـ "${q}"` : `No results for "${q}"`}
+            <button type="button" className="btn btn--outline" onClick={() => setQ('')}>{lang === 'ar' ? 'مسح البحث' : 'Clear search'}</button>
+          </div>
+        )}
+        {!query && <Pagination page={page} pages={3} onChange={setPage} />}
       </section>
     </>
   )

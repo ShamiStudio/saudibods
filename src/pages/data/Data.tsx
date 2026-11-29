@@ -15,6 +15,11 @@ const t = {
   tabs: [l('لوحة الملخص العام', 'General summary'), l('البيانات الأساسية', 'Basic data'), l('التعويضات', 'Compensation')],
   filters: [l('كلا السوقين', 'Both markets'), l('كل القطاعات', 'All sectors'), l('كل الشركات', 'All companies')],
   pdf: l('استخراج PDF', 'Export PDF'),
+  filterOpts: [
+    [l('السوق الرئيسية', 'Main market'), l('نمو', 'Nomu')],
+    [l('البنوك', 'Banks'), l('التأمين', 'Insurance'), l('الطاقة', 'Energy'), l('التجزئة', 'Retail'), l('العقارات', 'Real estate')],
+    [l('مصرف الراجحي', 'Al Rajhi Bank'), l('جرير', 'Jarir'), l('صافولا', 'Savola'), l('بن داوود', 'BinDawood')],
+  ],
   overview: l('لمحة عامة:', 'Overview:'),
   companies5: l('5 شركة', '5 companies'), aramco: l('أرامكو السعودية', 'Saudi Aramco'),
   market: l('السوق المالية الرئيسية TASI', 'Main market TASI'), sector: l('قطاع الطاقة', 'Energy sector'),
@@ -127,7 +132,9 @@ function Ratios({ title, icon, values, bars, filters }: { title: L; icon: string
   const widths = [48, 81, 73, 60]
   return (
     <Card icon={icon} title={pick(title)} action={
-      <div className="dt-compare"><span>{pick(t.compare)}</span>{t.filters.slice(0, filters).map((f, i) => <button key={i} className="dt-mini">{pick(f)}<img loading="lazy" decoding="async" src="/assets/icon-arrow-down.svg" alt="" width={14} height={14} /></button>)}</div>
+      <div className="dt-compare"><span>{pick(t.compare)}</span>{t.filters.slice(0, filters).map((f, i) => (
+        <label key={i} className="dt-mini"><select defaultValue="" aria-label={pick(f)}><option value="">{pick(f)}</option>{t.filterOpts[i].map((o, j) => <option key={j} value={j}>{pick(o)}</option>)}</select><img loading="lazy" decoding="async" src="/assets/icon-arrow-down.svg" alt="" width={14} height={14} /></label>
+      ))}</div>
     }>
       <div className="dt-ratios">
         <div className="mp-rows">
@@ -285,10 +292,10 @@ export default function Data() {
       <div className="mp-filters">
         <div className="container mp-filters__inner dt-filters">
           {t.filters.map((f, i) => (
-            <label key={i} className="mp-filter"><select defaultValue=""><option value="">{pick(f)}</option></select><img loading="lazy" decoding="async" src="/assets/icon-arrow-down.svg" alt="" width={20} height={20} /></label>
+            <label key={i} className="mp-filter"><select defaultValue="" aria-label={pick(f)}><option value="">{pick(f)}</option>{t.filterOpts[i].map((o, j) => <option key={j} value={j}>{pick(o)}</option>)}</select><img loading="lazy" decoding="async" src="/assets/icon-arrow-down.svg" alt="" width={20} height={20} /></label>
           ))}
-          <label className="mp-filter"><select defaultValue="2023">{['2023', '2022', '2021', '2020'].map((y) => <option key={y}>{y}</option>)}</select><img loading="lazy" decoding="async" src="/assets/icon-arrow-down.svg" alt="" width={20} height={20} /></label>
-          <button className="btn btn--primary dt-pdf"><img loading="lazy" decoding="async" src="/assets/mp/import-white.svg" alt="" width={18} height={18} />{pick(t.pdf)}</button>
+          <label className="mp-filter"><select defaultValue="2023" aria-label="year">{['2023', '2022', '2021', '2020'].map((y) => <option key={y}>{y}</option>)}</select><img loading="lazy" decoding="async" src="/assets/icon-arrow-down.svg" alt="" width={20} height={20} /></label>
+          <button type="button" className="btn btn--primary dt-pdf" onClick={() => window.print()}><img loading="lazy" decoding="async" src="/assets/mp/import-white.svg" alt="" width={18} height={18} />{pick(t.pdf)}</button>
         </div>
       </div>
       <div className="container dt-body">

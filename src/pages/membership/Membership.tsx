@@ -2,6 +2,10 @@ import { useRef, useState, type ReactNode } from 'react'
 import { useDragScroll } from '../../hooks/useDragScroll'
 import { useLang } from '../../i18n/LanguageContext'
 import PageHero from '../../components/PageHero'
+import { SAMPLE_PDF, useDownload } from '../../ui/Actions'
+import { useToast } from '../../ui/Toast'
+import Modal from '../../ui/Modal'
+import { Guides, MyCv, Opportunities, Requests } from './MembershipTabs'
 import { mp, panels, sidebar, type PanelId } from '../../content/membership'
 import '../calendar/Calendar.css'
 import './Membership.css'
@@ -34,10 +38,11 @@ function Rows({ rows, icon, tick }: { rows: ReactNode[][]; icon?: string; tick?:
   )
 }
 
-function PdfBtn({ small }: { small?: boolean }) {
+function PdfBtn({ small, name }: { small?: boolean; name?: string }) {
   const { pick } = useLang()
+  const download = useDownload()
   return (
-    <button className={`btn btn--primary mp-pdf${small ? ' mp-pdf--sm' : ''}`}>
+    <button type="button" className={`btn btn--primary mp-pdf${small ? ' mp-pdf--sm' : ''}`} onClick={() => download(name)}>
       <img loading="lazy" decoding="async" src="/assets/mp/import-white.svg" alt="" width={20} height={20} />{pick(mp.pdf)}
     </button>
   )
@@ -59,23 +64,28 @@ function Crumbs() {
 }
 
 function PanelContent({ id }: { id: PanelId }) {
-  const { pick } = useLang()
+  const { pick, lang } = useLang()
   const p = panels
+  const download = useDownload()
+  const toast = useToast()
+  const [history, setHistory] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [reminded, setReminded] = useState(false)
   switch (id) {
     case 'compensation': {
       const c = p.compensation
       return (
         <>
-          <Panel icon="/assets/mp/school.svg" title={pick(c.title)} action={<button className="btn btn--primary mp-btn">{pick(c.history)}</button>}>
+          <Panel icon="/assets/mp/school.svg" title={pick(c.title)} action={<button type="button" className="btn btn--primary mp-btn" onClick={() => setHistory(true)}>{pick(c.history)}</button>}>
             <div className="mp-text">
               <p className="mp-lead">{pick(c.lead)}</p>
               <p>{pick(c.intro)}<strong>{pick(c.introStrong)}</strong></p>
               <ul>{c.items.map((x, i) => <li key={i}>{pick(x)}</li>)}</ul>
             </div>
           </Panel>
-          <Panel icon="/assets/mp/school.svg" title={pick(c.policyTitle)} action={<PdfBtn />} className="mp-panel--center">
+          <Panel icon="/assets/mp/school.svg" title={pick(c.policyTitle)} action={<PdfBtn name="remuneration-policy.pdf" />} className={`mp-panel--center${open ? ' mp-policy-open' : ''}`}>
             <div className="mp-text mp-text--clamp">{c.policyText.map((x, i) => <p key={i}>{pick(x)}</p>)}</div>
-            <button className="btn btn--primary mp-btn">{pick(mp.more)}<img loading="lazy" decoding="async" src="/assets/mp/arrow-white.svg" alt="" width={15} height={15} className="flip-ltr" /></button>
+            <button type="button" className="btn btn--primary mp-btn" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? (lang === 'ar' ? 'عرض أقل' : 'Show less') : pick(mp.more)}<img loading="lazy" decoding="async" src="/assets/mp/arrow-white.svg" alt="" width={15} height={15} className="flip-ltr" style={{ transform: open ? 'rotate(90deg)' : undefined }} /></button>
           </Panel>
           <Panel icon="/assets/mp/business.svg" title={pick(c.waiverTitle)}>
             <div className="mp-waivers">
@@ -84,20 +94,23 @@ function PanelContent({ id }: { id: PanelId }) {
               ))}
             </div>
           </Panel>
+          <Modal open={history} onClose={() => setHistory(false)} title={pick(c.waiverTitle)}>
+            <ul className="modal__list">{c.waivers.map((w) => <li key={w.year}><b>{w.year}</b><span>{pick(w.text)}</span></li>)}</ul>
+          </Modal>
         </>
       )
     }
     case 'reports':
       return (
         <Panel icon="/assets/mp/reports-head.svg" title={pick(p.reports.title)}>
-          <Rows tick rows={p.reports.rows.map((y) => [pick(p.reports.name), <strong key="y">{y}</strong>, <PdfBtn key="b" small />])} />
+          <Rows tick rows={p.reports.rows.map((y) => [pick(p.reports.name), <strong key="y">{y}</strong>, <PdfBtn key="b" small name={`annual-report-${y}.pdf`} />])} />
         </Panel>
       )
     case 'policies':
       return (
         <Panel icon="/assets/mp/reports-head.svg" title={pick(p.policies.title)}>
           <div className="mp-table-head">{p.policies.head.map((h, i) => <span key={i}>{pick(h)}</span>)}</div>
-          <Rows rows={p.policies.rows.map(([n, y]) => [pick(n), <strong key="y">{y}</strong>, <span key="a" className="mp-actions"><button className="mp-eye"><img loading="lazy" decoding="async" src="/assets/icon-eye.svg" alt="" /></button><PdfBtn small /></span>])} />
+          <Rows rows={p.policies.rows.map(([n, y]) => [pick(n), <strong key="y">{y}</strong>, <span key="a" className="mp-actions"><a className="mp-eye" href={SAMPLE_PDF} target="_blank" rel="noopener noreferrer" aria-label={lang === 'ar' ? 'معاينة' : 'Preview'}><img loading="lazy" decoding="async" src="/assets/icon-eye.svg" alt="" /></a><PdfBtn small name={`policy-${y}.pdf`} /></span>])} />
         </Panel>
       )
     case 'performance': {
@@ -182,7 +195,7 @@ function PanelContent({ id }: { id: PanelId }) {
           <div className="card mp-box"><p className="mp-text">{pick(p.nomination.lorem)}</p></div>
           <h3 className="mp-subtitle"><img loading="lazy" decoding="async" src="/assets/mp/meetings-head.svg" alt="" width={28} height={28} />{pick(g.other)}</h3>
           {[g.strategy, g.perf].map((t, i) => (
-            <Panel key={i} icon="/assets/mp/reports-head.svg" title={pick(t)} action={<button className="btn btn--primary mp-btn mp-btn--sm">{pick(g.file)}<img loading="lazy" decoding="async" src="/assets/mp/import-white.svg" alt="" width={18} height={18} /></button>}>
+            <Panel key={i} icon="/assets/mp/reports-head.svg" title={pick(t)} action={<button type="button" className="btn btn--primary mp-btn mp-btn--sm" onClick={() => download(i === 0 ? 'strategy.pdf' : 'performance.pdf')}>{pick(g.file)}<img loading="lazy" decoding="async" src="/assets/mp/import-white.svg" alt="" width={18} height={18} /></button>}>
               <p className="mp-text">{pick(p.nomination.lorem)}</p>
             </Panel>
           ))}
@@ -199,13 +212,13 @@ function PanelContent({ id }: { id: PanelId }) {
                 <div key={i} className="mp-nom"><img loading="lazy" decoding="async" src="/assets/mp/cal-cell.svg" alt="" width={46} height={32} className="flip-ltr" /><span><b>{pick(k)}</b> {pick(v)}</span></div>
               ))}
             </div>
-            <button className="btn btn--primary mp-btn">{pick(n.remind)}<img loading="lazy" decoding="async" src="/assets/mp/bell.svg" alt="" width={22} height={22} /></button>
+            <button type="button" className={`btn btn--primary mp-btn${reminded ? ' is-on' : ''}`} aria-pressed={reminded} onClick={() => { setReminded(!reminded); toast(reminded ? (lang === 'ar' ? 'تم إلغاء التذكير' : 'Reminder cancelled') : (lang === 'ar' ? 'سنذكّرك عند فتح باب الترشح' : "We'll remind you when nominations open"), reminded ? 'info' : 'success') }}>{reminded ? (lang === 'ar' ? 'تم تفعيل التذكير' : 'Reminder on') : pick(n.remind)}<img loading="lazy" decoding="async" src="/assets/mp/bell.svg" alt="" width={22} height={22} /></button>
           </Panel>
           <h3 className="mp-subtitle"><img loading="lazy" decoding="async" src="/assets/mp/reports-head.svg" alt="" width={28} height={28} />{pick(n.mechTitle)}</h3>
           <div className="card mp-box"><p className="mp-text">{pick(n.lorem)}</p></div>
           <Panel icon="/assets/mp/nomination-head.svg" title={pick(n.receiveTitle)} className="mp-panel--center">
             <p className="mp-text">{pick(n.lorem)}</p>
-            <div className="mp-btns"><button className="btn btn--primary mp-btn">{pick(n.forms)}</button><button className="btn btn--outline mp-btn">{pick(n.cv)}</button></div>
+            <div className="mp-btns"><button type="button" className="btn btn--primary mp-btn" onClick={() => download('nomination-forms.pdf')}>{pick(n.forms)}</button><button type="button" className="btn btn--outline mp-btn" onClick={() => download('board-member-cv-template.pdf')}>{pick(n.cv)}</button></div>
           </Panel>
         </>
       )
@@ -263,7 +276,11 @@ export default function Membership() {
         </div>
       </div>
       <div className="container mp-body">
-        {company === '' ? <Landing /> : (
+        {tab === 0 ? <Opportunities onOpen={() => { setTab(1); setCompany('0'); window.scrollTo({ top: 0, behavior: 'smooth' }) }} />
+        : tab === 2 ? <MyCv />
+        : tab === 3 ? <Requests onBrowse={() => setTab(0)} />
+        : tab === 4 ? <Guides />
+        : company === '' ? <Landing /> : (
           <>
             <aside className="mp-side drag-scroll" ref={sideRef}>
               {sidebar.map((s, i) => (
@@ -278,7 +295,7 @@ export default function Membership() {
             </aside>
             <div className="mp-content">
               <Crumbs />
-              <PanelContent id={panel} />
+              <PanelContent key={panel} id={panel} />
             </div>
           </>
         )}

@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom'
 import { useLang } from '../../i18n/LanguageContext'
 import { useSwipe } from '../../hooks/useSwipe'
 import NewsCard, { readTime } from '../../components/NewsCard'
-import Pagination from '../../components/Pagination'
+import Pagination, { rotate } from '../../components/Pagination'
 import { newsList, newsSlides, type NewsItem } from '../../content/news'
+import { SaveButton, ShareButton } from '../../ui/Actions'
 import './News.css'
 
 function Slide({ item, active }: { item: NewsItem; active: boolean }) {
@@ -28,8 +29,8 @@ function Slide({ item, active }: { item: NewsItem; active: boolean }) {
             <span><img loading="lazy" decoding="async" src="/assets/icon-calendar.svg" alt="" />{item.date}</span>
           </div>
           <div className="news-slide__actions">
-            <button aria-label="bookmark"><img loading="lazy" decoding="async" src="/assets/icon-bookmark-btn.svg" alt="" className="bm" /></button>
-            <button aria-label="share" className="icon-btn icon-btn--primary"><img loading="lazy" decoding="async" src="/assets/icon-share-white.svg" alt="" className="sh" /></button>
+            <SaveButton id={`news:${item.id}`} icon={{ src: '/assets/icon-bookmark-btn.svg', on: '/assets/icon-bookmark-btn-on.svg', imgClass: 'bm' }} />
+            <ShareButton path={`/news/${item.id}`} title={pick(item.title)} className="icon-btn icon-btn--primary"><img decoding="async" src="/assets/icon-share-white.svg" alt="" className="sh" /></ShareButton>
           </div>
         </div>
       </div>
@@ -65,7 +66,7 @@ export default function News() {
 
       <section className="container news-grid-sec">
         <div className="news-grid">
-          {newsList.map((item) => <NewsCard key={item.id} item={item} />)}
+          {rotate(newsList, page).map((item) => <NewsCard key={item.id} item={item} />)}
         </div>
         <Pagination page={page} pages={3} onChange={setPage} />
       </section>

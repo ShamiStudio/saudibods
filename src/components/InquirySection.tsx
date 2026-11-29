@@ -1,4 +1,6 @@
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
+import { useSubmit } from '../ui/useSubmit'
+import FormDone from '../ui/FormDone'
 import { useLang } from '../i18n/LanguageContext'
 import './form/Form.css'
 import './InquirySection.css'
@@ -10,13 +12,13 @@ const t = {
   last: { ar: 'الاسم الاخير', en: 'Last name' }, lastPh: { ar: 'ادخل الاسم الاخير', en: 'Enter last name' },
   email: { ar: 'البريد الإلكتروني', en: 'Email' },
   msg: { ar: 'الرسالة', en: 'Message' }, optional: { ar: '(اختياري)', en: '(optional)' }, msgPh: { ar: 'ادخل رسالتك', en: 'Enter your message' },
-  send: { ar: 'إرسال', en: 'Send' }, sent: { ar: 'تم إرسال رسالتك، شكراً لك.', en: 'Your message has been sent. Thank you.' },
+  send: { ar: 'إرسال', en: 'Send' }, done: { ar: 'شكراً لتواصلك معنا', en: 'Thanks for reaching out' }, sent: { ar: 'تم إرسال رسالتك، شكراً لك.', en: 'Your message has been sent. Thank you.' },
 }
 
 export default function InquirySection({ title, desc }: { title?: { ar: string; en: string }; desc?: { ar: string; en: string } }) {
   const { pick } = useLang()
   const [sent, setSent] = useState(false)
-  const submit = (e: FormEvent) => { e.preventDefault(); setSent(true) }
+  const { loading, onSubmit } = useSubmit(() => setSent(true))
   return (
     <section className="inquiry">
       <img loading="lazy" decoding="async" className="inquiry__deco" src="/assets/inquiry-pattern.svg" alt="" aria-hidden />
@@ -25,7 +27,8 @@ export default function InquirySection({ title, desc }: { title?: { ar: string; 
           <h2>{pick(title ?? t.title)}</h2>
           <p>{pick(desc ?? t.desc)}</p>
         </div>
-        <form className="inquiry__form" onSubmit={submit}>
+        {sent ? <div className="inquiry__form inquiry__form--done"><FormDone title={pick(t.done)} text={pick(t.sent)} onReset={() => setSent(false)} /></div> : (
+        <form className="inquiry__form" noValidate onSubmit={onSubmit}>
           <div className="inquiry__row">
             <div className="field"><label className="field__label">{pick(t.first)}<span className="req">*</span></label><input required className="input" placeholder={pick(t.firstPh)} /></div>
             <div className="field"><label className="field__label">{pick(t.last)}<span className="req">*</span></label><input required className="input" placeholder={pick(t.lastPh)} /></div>
@@ -38,9 +41,9 @@ export default function InquirySection({ title, desc }: { title?: { ar: string; 
             <label className="field__label">{pick(t.msg)} <span className="inquiry__opt">{pick(t.optional)}</span></label>
             <textarea className="input" rows={5} placeholder={pick(t.msgPh)} />
           </div>
-          <button type="submit" className="btn btn--primary inquiry__send">{pick(t.send)}</button>
-          {sent && <p className="inquiry__ok" role="status">{pick(t.sent)}</p>}
+          <button type="submit" className={`btn btn--primary inquiry__send${loading ? ' is-loading' : ''}`}>{pick(t.send)}</button>
         </form>
+        )}
       </div>
     </section>
   )

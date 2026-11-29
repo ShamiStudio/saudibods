@@ -9,3 +9,4 @@
 .guide-form__save:disabled { opacity: .5; cursor: not-allowed; }
 .guide-form__ok { color: #1e8e3e; font-weight: 600; }
 @media (max-width: 640px) { .guide-form { padding-block: 32px 64px; gap: 32px; } .guide-form__save { width: 100%; } }
+.guide-form--done { align-items: center; padding-block: 80px 120px; gap: 8px; }

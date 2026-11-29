@@ -12,7 +12,7 @@ export function FieldInput({ field }: { field: Field }) {
   if (type === 'select' || type === 'year') {
     control = (
       <div className="input-wrap">
-        <select className="input" defaultValue="">
+        <select className="input" defaultValue="" required={field.required}>
           <option value="" disabled>{ph}</option>
           {type === 'year'
             ? Array.from({ length: 40 }, (_, i) => 2026 - i).map((y) => <option key={y}>{y}</option>)
@@ -32,19 +32,19 @@ export function FieldInput({ field }: { field: Field }) {
   } else if (type === 'date') {
     control = (
       <div className="input-wrap">
-        <input className="input" type="text" placeholder={ph} onFocus={(e) => (e.currentTarget.type = 'date')} />
+        <input className="input" type="text" required={field.required} placeholder={ph} onFocus={(e) => (e.currentTarget.type = 'date')} />
         <img loading="lazy" decoding="async" src="/assets/icon-calendar-outline.svg" alt="" className="input-icon input-icon--end" />
       </div>
     )
   } else if (type === 'number') {
     control = (
       <div className="input-wrap">
-        <input className="input" type="number" min={18} max={100} placeholder={ph} />
+        <input className="input" type="number" min={18} max={100} required={field.required} placeholder={ph} />
         <span className="input-icon input-icon--end input-stepper"><img loading="lazy" decoding="async" src="/assets/icon-num-up.svg" alt="" /><img loading="lazy" decoding="async" src="/assets/icon-num-down.svg" alt="" /></span>
       </div>
     )
   } else {
-    control = <input className="input" type="text" placeholder={ph} />
+    control = <input className="input" type="text" required={field.required} placeholder={ph} />
   }
   return (
     <div className="field">
