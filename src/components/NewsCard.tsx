@@ -2,11 +2,8 @@ import { Link } from 'react-router-dom'
 import { useLang } from '../i18n/LanguageContext'
 import type { NewsItem } from '../content/news'
 import { SaveButton, ShareButton } from '../ui/Actions'
+import { readTime } from '../utils/readTime'
 import './NewsCard.css'
-
-export function readTime(min: number, lang: 'ar' | 'en') {
-  return lang === 'ar' ? `${min} دقائق قراءة` : `${min} min read`
-}
 
 export default function NewsCard({ item }: { item: NewsItem }) {
   const { pick, lang, t } = useLang()

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useLang } from '../../i18n/LanguageContext'
 import PageHero from '../../components/PageHero'
 import Pagination, { rotate } from '../../components/Pagination'
-import { readTime } from '../../components/NewsCard'
+import { readTime } from '../../utils/readTime'
 import { calEvents, calendarPage as c } from '../../content/calendar'
 import './Calendar.css'
 

@@ -2,6 +2,8 @@
 
 React 19 + Vite + TypeScript. Bilingual (Arabic RTL default, English LTR), responsive (desktop / tablet / mobile).
 
+> **حزمة الهاند أوف الكاملة في مجلد [`handoff/`](handoff/README.md)** (التصميم، الصفحات، التفاعلات، ربط الباك إند، قائمة ما قبل الإطلاق).
+
 ## التشغيل محلياً
 ```bash
 npm install
@@ -25,7 +27,8 @@ npm run preview    # معاينة نسخة الإنتاج على http://localhos
 - صورة الهيرو لها نسخة خاصة بالموبايل وتُحمَّل مسبقاً.
 
 ## البنية
-- Design tokens: `src/styles/tokens.css` — الحركة والهوفر: `src/styles/motion.css`.
+- Design tokens: `src/styles/tokens.css` (وملف `handoff/design-tokens.json`) — الحركة والهوفر: `src/styles/motion.css`.
 - اللغة: `src/i18n/` (`t()` للنصوص المشتركة و`pick({ar, en})` للمحتوى).
-- المحتوى: `src/content/*.ts` بصيغة `{ ar, en }`.
+- المحتوى: `src/content/*.ts` بصيغة `{ ar, en }` — الروابط الثابتة (بريد، جوال، حسابات): `src/content/site.ts`.
+- طبقة التفاعل (رسائل، حفظ، مشاركة، تحميل، نوافذ، تحقق النماذج): `src/ui/`.
 - الأيقونات والصور: `public/assets/` — favicon وأيقونات التطبيق وصورة المشاركة في `public/`.

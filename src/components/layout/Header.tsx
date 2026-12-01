@@ -18,9 +18,11 @@ export function Logo({ variant = 'color' }: { variant?: 'color' | 'white' }) {
 
 export default function Header() {
   const { t, toggleLang } = useLang()
-  const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
-  useEffect(() => { setOpen(false) }, [pathname])
+  // the menu closes by itself on navigation: it is only "open" for the path it was opened on
+  const [openFor, setOpenFor] = useState<string | null>(null)
+  const open = openFor === pathname
+  const setOpen = (v: boolean) => setOpenFor(v ? pathname : null)
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
   }, [open])

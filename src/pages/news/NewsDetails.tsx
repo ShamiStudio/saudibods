@@ -6,7 +6,7 @@ import { useSwipe } from '../../hooks/useSwipe'
 import PersonCard from '../../components/PersonCard'
 import { newsDetail as d } from '../../content/news'
 import { people } from '../../content/people'
-import { readTime } from '../../components/NewsCard'
+import { readTime } from '../../utils/readTime'
 import './NewsDetails.css'
 
 export default function NewsDetails() {
