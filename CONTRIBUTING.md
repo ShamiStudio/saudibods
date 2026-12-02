@@ -1,31 +1,53 @@
-# المساهمة في المشروع / Contributing
+# Contributing to Saudi Councils (`saudibods`)
 
-## التشغيل / Setup
+Thank you for contributing to the **Saudi Councils (مجالس سعودية)** front-end repository.
+
+---
+
+## Local Setup
+
+Requires **Node.js >= 22.12** (see `.nvmrc`).
+
 ```bash
-git clone <repo-url> && cd saudibods-website
-nvm use            # Node 22 (.nvmrc)
+git clone https://github.com/ShamiStudio/saudibods.git
+cd saudibods
+nvm use
 npm ci
-npm run dev        # http://localhost:5173  (أضف ?lang=en للإنجليزي)
+npm run dev        # http://localhost:5173/  (add ?lang=en for English LTR)
 ```
-قبل أي Pull Request شغّل:
+
+Before opening or updating a Pull Request, verify that linting, type-checking, and the production build pass with zero warnings or errors:
+
 ```bash
 npm run lint && npm run build
 ```
 
-## سير العمل / Workflow
-1. أنشئ فرعاً من `main`: `feature/<short-name>` أو `fix/<short-name>`.
-2. اربط الـ PR بالـ Issue، وأكمل قائمة الفحص في قالب الـ PR.
-3. مراجعة واحدة على الأقل، ونجاح فحص `build` في GitHub Actions، ثم Merge إلى `main`.
-4. كل PR يحصل على رابط معاينة تلقائي من Cloudflare (إن فُعّل Workers Builds). الدمج في `main` ينشر تلقائياً.
+---
 
-## قواعد الكود / Code rules
-- النصوص ثنائية اللغة دائماً: `t('key')` أو `pick({ ar, en })`. المحتوى في `src/content/*.ts`.
-- RTL أولاً: خصائص CSS المنطقية (`margin-inline-*`, `inset-inline-*`, `text-align: start`). لا تستخدم left/right.
-- الألوان والأنصاف والظلال من `src/styles/tokens.css`. لا تضف ألواناً ثابتة جديدة دون مراجعة المصمم.
-- طابق Figma: https://www.figma.com/design/yUkfwm4WRg86G1rfBVVIGt
-- اختبر على 390 / 768 / 1440 عرضاً بالعربي والإنجليزي، بدون تمرير أفقي.
-- لا تضف مكتبات ثقيلة دون نقاش (المشروع يعمل بثلاث dependencies تشغيلية فقط).
-- لا ترفع أسراراً أو ملفات `.env`.
+## Git & Pull Request Workflow
 
-## التوثيق / Docs
-انظر `handoff/README.md` (التصميم، الصفحات، التفاعلات، ربط الباك إند، قائمة ما قبل الإطلاق) و`handoff/backlog-issues.md` للمهام.
+1. Create a descriptive branch from `main`:
+   - `feature/<short-name>` for new features or API integrations
+   - `fix/<short-name>` for bug fixes
+2. Link your Pull Request to the corresponding item in [GitHub Issues](https://github.com/ShamiStudio/saudibods/issues) and complete the PR checklist.
+3. Direct pushes to `main` are restricted by branch protection: every PR requires **at least 1 approving review** and a passing **`build`** check in GitHub Actions.
+4. Keep commits clean, focused, and written in plain English.
+
+---
+
+## Code & Design Standards
+
+- **Bilingual Everything:** Never hardcode single-language UI copy. Shared strings belong in `src/i18n/dict.ts` via `t('key')`; structured/page content belongs in `src/content/*.ts` or bilingual `{ ar, en }` objects rendered with `pick()`.
+- **RTL-First Logical CSS:** Use CSS logical properties (`margin-inline-*`, `padding-inline-*`, `inset-inline-*`, `text-align: start`, `border-start-start-radius`). Avoid physical `left` / `right` properties. Apply `.flip-ltr` to directional icons.
+- **Design Tokens & Figma Alignment:** Use variables from `src/styles/tokens.css` rather than introducing ad-hoc hex colors or radii. Match the [Figma design](https://www.figma.com/design/yUkfwm4WRg86G1rfBVVIGt).
+- **Responsive Verification:** Test every UI change in both **Arabic (RTL)** and **English (LTR)** across **`390px`**, **`768px`**, and **`1440px`** viewports with zero horizontal scroll.
+- **Minimal Dependencies:** This project intentionally uses only 3 runtime dependencies (`react`, `react-dom`, `react-router-dom`). Discuss before adding new packages.
+- **Security:** Never commit `.env` files, API tokens, keys, or credentials.
+
+---
+
+## Documentation
+
+- [`PROJECT-CONTEXT.md`](PROJECT-CONTEXT.md) — Architecture overview and codebase map
+- [`handoff/README.md`](handoff/README.md) — Design system, pages, interactions, backend API contract, and QA checklist
+- [`handoff/backlog-issues.md`](handoff/backlog-issues.md) — Ordered implementation roadmap
