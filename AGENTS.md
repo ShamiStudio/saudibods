@@ -1,5 +1,7 @@
 # Notes for AI coding agents
 
+- **Start with `PROJECT-CONTEXT.md`** — the complete project briefing (purpose, design source, architecture, what is real vs simulated, conventions).
+
 - **Publishing / deployment task?** Follow `AGENT-HANDOFF.md` step by step. Never touch production DNS (`saudibods.com`) without the owner's explicit approval.
 - Project docs: `handoff/README.md`. Backend contract: `handoff/05-backend-integration.md`. Work items: `handoff/backlog-issues.md`.
 - Stack: React 19 + Vite 8 + TypeScript, plain CSS with logical properties. Node >= 22.12.
