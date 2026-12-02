@@ -15,7 +15,7 @@ const t = {
   signIn: { ar: 'تسجيل الدخول', en: 'Log In' },
   plan: { ar: 'اختار الباقة', en: 'Choose a plan' },
   period: { ar: 'المدة', en: 'Duration' },
-  m6: { ar: 'ست أشهر', en: 'Six months' }, m12: { ar: '12 شهراً', en: '12 months' },
+  m6: { ar: '6 أشهر', en: 'Six months' }, m12: { ar: '12 شهراً', en: '12 months' },
   fullName: { ar: 'الاسم كامل', en: 'Full name' }, fullNamePh: { ar: 'ادخل الاسم كامل', en: 'Enter full name' },
   email: { ar: 'البريد الإلكتروني', en: 'E-mail' },
   password: { ar: 'كلمة المرور', en: 'Password' },

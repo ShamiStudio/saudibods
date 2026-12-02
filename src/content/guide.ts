@@ -91,7 +91,7 @@ export const guideForm: FormSection[] = [
 export const formText = {
   add: { ar: 'إضافة', en: 'Add' } as L,
   showOnSite: { ar: 'عرض في الموقع', en: 'Show on site' } as L,
-  notice: { ar: 'لن يجري نشر بيانات الاتصال في الدليل للعموم ، وسيجري استخدامها داخلياً من قبل المنصة فقط في تقديم خدماتها للمشتركين في الدليل والأعضاء ، ومن ذلك التواصل في حال توفر فرص تعاون أو عضويات شاغرة في مجالس إدارة', en: 'Contact details will not be published in the public guide. They are used internally by the platform only to serve guide subscribers and members, including contacting you about collaboration opportunities or vacant board seats.' } as L,
+  notice: { ar: 'لن يجري نشر بيانات الاتصال في الدليل للعموم، وسيجري استخدامها داخلياً من قبل المنصة فقط في تقديم خدماتها للمشتركين في الدليل والأعضاء، ومن ذلك التواصل في حال توفر فرص تعاون أو عضويات شاغرة في مجالس إدارة', en: 'Contact details will not be published in the public guide. They are used internally by the platform only to serve guide subscribers and members, including contacting you about collaboration opportunities or vacant board seats.' } as L,
   agree: { ar: 'أقر بموافقتي على نشر هذه البيانات في الدليل الخاص بالمنصة، مع تأكيدي على صحة البيانات الواردة في هذا النموذج', en: 'I agree to publish this information in the platform guide and confirm that the details in this form are correct' } as L,
   save: { ar: 'حفظ', en: 'Save' } as L,
   now: { ar: 'حتى الآن', en: 'Present' } as L,

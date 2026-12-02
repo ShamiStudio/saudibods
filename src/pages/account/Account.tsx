@@ -26,7 +26,7 @@ const l = (ar: string, en: string): L => ({ ar, en })
 
 const tabs = [
   { id: 'profile', label: l('البيانات الأساسية', 'Basic data') },
-  { id: 'subscription', label: l('الإشتراكات', 'Subscriptions') },
+  { id: 'subscription', label: l('الاشتراكات', 'Subscriptions') },
   { id: 'favorites', label: l('المفضلة', 'Favorites') },
   { id: 'tools', label: l('الأدوات والحلول', 'Tools and solutions') },
   { id: 'users', label: l('إدارة المستخدمين', 'User management') },
@@ -34,17 +34,18 @@ const tabs = [
 ] as const
 
 const t = {
+  pageTitle: l('إدارة الحساب', 'Account management'),
   data: l('البيانات:', 'Details:'), name: l('الاسم', 'Name'), email: l('البريد الإلكتروني', 'Email'),
   update: l('تحديث البيانات', 'Update details'), changePw: l('تغيير كلمة المرور:', 'Change password:'),
   currentPw: l('كلمة المرور الحالية', 'Current password'), newPw: l('كلمة المرور الجديدة', 'New password'), confirmPw: l('تأكيد كلمة المرور', 'Confirm password'),
   changeBtn: l('تغيير كلمة المرور', 'Change password'),
-  current: l('باقة الإشتراك الحالية:', 'Current subscription:'),
+  current: l('باقة الاشتراك الحالية:', 'Current subscription:'),
   basicDesc: l('استمتع بتجربة أولية مجانية تتيح لك تصفحًا محدودًا وإدارة ملفك الشخصي بسهولة، مع فرصة لاستكشاف الميزات الأساسية قبل الترقية.', 'Enjoy a free starter experience with limited browsing and easy profile management, with a chance to explore the core features before upgrading.'),
-  expiry: l('تاريخ الإنتهاء:', 'Expiry date:'), upgrade: l('ترقية الباقة', 'Upgrade plan'),
-  expiring: l('نفيدك بأن إشتراكك ينتهي في 10/21 القادم، وندعوك الى تجديد الإشتراك، مقدرين استمرارك معنا', 'Your subscription ends on 10/21. We invite you to renew it, and appreciate you staying with us.'),
+  expiry: l('تاريخ الانتهاء:', 'Expiry date:'), upgrade: l('ترقية الباقة', 'Upgrade plan'),
+  expiring: l('نفيدك بأن اشتراكك ينتهي في 10/21 القادم، وندعوك إلى تجديد الاشتراك، مقدرين استمرارك معنا', 'Your subscription ends on 10/21. We invite you to renew it, and appreciate you staying with us.'),
   available: l('العدد المتاح', 'Available'), currentCount: l('العدد الحالي', 'Current'), max: l('الحد الأقصى', 'Maximum'),
   username: l('اسم المستخدم', 'User name'), del: l('حذف', 'Delete'), invite: l('وجه الدعوة', 'Send invite'), addUser: l('إضافة مستخدم', 'Add user'),
-  contactTitle: l('لمراسلة ادارة الإشتراكات:', 'Contact subscriptions management:'), subject: l('العنوان', 'Subject'), subjectPh: l('ادخل العنوان', 'Enter subject'),
+  contactTitle: l('لمراسلة إدارة الاشتراكات:', 'Contact subscriptions management:'), subject: l('العنوان', 'Subject'), subjectPh: l('ادخل العنوان', 'Enter subject'),
   msg: l('الرسالة', 'Message'), msgPh: l('ادخل الرسالة', 'Enter your message'), send: l('إرسال', 'Send'),
   browse: l('تصفح', 'Browse'),
   news: l('الأخبار', 'News'), guide: l('الدليل', 'Guide'), calendar: l('التقويم', 'Calendar'), library: l('المكتبة', 'Library'),
@@ -55,11 +56,11 @@ const t = {
   invited: l('تم إرسال الدعوة إلى', 'Invitation sent to'), limit: l('وصلت إلى الحد الأقصى من المستخدمين في باقتك', 'You reached the maximum users for your plan'),
   removed: l('تم حذف المستخدم', 'User removed'), noUsers: l('لا يوجد مستخدمون حالياً.', 'No users yet.'),
   delTitle: l('حذف المستخدم', 'Remove user'), delText: l('هل أنت متأكد من حذف المستخدم؟', 'Are you sure you want to remove this user?'), cancel: l('إلغاء', 'Cancel'),
-  sentTitle: l('تم إرسال رسالتك', 'Message sent'), sentText: l('ستتواصل معك إدارة الإشتراكات في أقرب وقت.', 'Subscriptions management will get back to you shortly.'),
+  sentTitle: l('تم إرسال رسالتك', 'Message sent'), sentText: l('ستتواصل معك إدارة الاشتراكات في أقرب وقت.', 'Subscriptions management will get back to you shortly.'),
   noFav: l('لم تقم بحفظ أي خبر بعد. اضغط على أيقونة الحفظ في أي خبر ليظهر هنا.', "You haven't saved any news yet. Tap the bookmark icon on any story to see it here."),
   upgraded: l('تمت ترقية اشتراكك بنجاح', 'Your subscription was upgraded'),
-  upgradeTitle: l('ترقية الإشتراك', 'Upgrade subscription'), upgradeBtn: l('ترقية الحساب', 'Upgrade account'),
-  plan: l('اختار الباقة', 'Choose a plan'), period: l('المدة', 'Duration'), terms: l('الموافقة على الشروط وأحكام الاستخدام .', 'I agree to the terms and conditions of use.'),
+  upgradeTitle: l('ترقية الاشتراك', 'Upgrade subscription'), upgradeBtn: l('ترقية الحساب', 'Upgrade account'),
+  plan: l('اختر الباقة', 'Choose a plan'), period: l('المدة', 'Duration'), terms: l('الموافقة على الشروط وأحكام الاستخدام.', 'I agree to the terms and conditions of use.'),
 }
 
 function Tick({ lg }: { lg?: boolean }) {
@@ -301,6 +302,7 @@ export default function Account() {
   const set = (id: string) => { params.set('tab', id); setParams(params, { replace: true }) }
   return (
     <>
+      <h1 className="sr-only">{pick(t.pageTitle)}</h1>
       <div className="acc-tabs">
         <div className="container acc-tabs__inner drag-scroll" role="tablist" ref={tabsRef}>
           {tabs.map((x) => (

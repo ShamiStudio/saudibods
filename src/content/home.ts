@@ -104,7 +104,7 @@ export const guide = {
   tag: { ar: 'الدليل', en: 'The guide' } as L,
   title: { ar: 'شخصيات تدير كبرى الشركات والمنظمات', en: 'Figures leading the largest companies and organizations' } as L,
   desc: {
-    ar: 'دليل شامل لعدد كبير من أعضاء مجالس الإدارة في الشركات والمنظمات السعودية ، نعرض من خلاله ملامح السير الذاتية لهم والعضويات التي يشغلونها.',
+    ar: 'دليل شامل لعدد كبير من أعضاء مجالس الإدارة في الشركات والمنظمات السعودية، نعرض من خلاله ملامح السير الذاتية لهم والعضويات التي يشغلونها.',
     en: 'A comprehensive guide to a large number of board members in Saudi companies and organizations, showing highlights of their résumés and the memberships they hold.',
   } as L,
   cards: [
@@ -128,13 +128,13 @@ export const tools = {
 }
 
 export const plans = {
-  tag: { ar: 'باقات الإشتراك', en: 'Subscription packages' } as L,
-  title: { ar: 'باقات الإشتراك', en: 'Subscription packages' } as L,
+  tag: { ar: 'باقات الاشتراك', en: 'Subscription packages' } as L,
+  title: { ar: 'باقات الاشتراك', en: 'Subscription packages' } as L,
   desc: {
-    ar: 'يتوفر الاشتراك بباقات مختلفة ، مصممة لتلبي الاحتياجات المختلفة وتوفر التجربة الأفضل لزوارنا الكرام.',
+    ar: 'يتوفر الاشتراك بباقات مختلفة، مصممة لتلبي الاحتياجات المختلفة وتوفر التجربة الأفضل لزوارنا الكرام.',
     en: 'Subscriptions come in different packages, designed to meet different needs and provide the best experience for our visitors.',
   } as L,
-  m6: { ar: '6 شهراً', en: '6 months' } as L,
+  m6: { ar: '6 أشهر', en: '6 months' } as L,
   m12: { ar: '12 شهراً', en: '12 months' } as L,
   includesTitle: { ar: 'ما الذي تتضمنه', en: 'What is included in' } as L,
   features: [

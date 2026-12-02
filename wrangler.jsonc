@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   // Cloudflare Workers static assets — serves the Vite build in ./dist as a single-page app.
   // Change "name" if the Worker must have another name (it also sets the *.workers.dev address).
-  "name": "saudibods-website",
+  "name": "saudibods",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",

@@ -35,7 +35,7 @@ export function useReveal(key: string) {
 
     const scan = () => {
       document.querySelectorAll<HTMLElement>(SELECTOR).forEach((el) => {
-        if (seen.has(el) || el.closest('.site-header, .site-footer, .reveal')) return
+        if (seen.has(el) || el.closest('.site-header, .site-footer, .hero, .page-hero, .reveal')) return
         seen.add(el)
         const r = el.getBoundingClientRect()
         if (r.top < window.innerHeight * 0.92 && r.bottom > 0) return // visible at first paint

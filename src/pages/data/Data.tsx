@@ -32,18 +32,18 @@ const t = {
   r1: l('معدل عدد أعضاء المجلس الواحد', 'Average members per board'), r2: l('نسبة السعوديين من بين الأعضاء', 'Share of Saudi members'),
   r3: l('معدل عمر الأعضاء', 'Average member age'), r4: l('معدل عدد عضويات العضو في مجالس أخرى', 'Average memberships in other boards'),
   b1: l('6.8 عضو', '6.8 members'), b2: l('%88', '88%'), b3: l('52 سنة', '52 years'), b4: l('401 عضوية', '401 memberships'),
-  note: l('بناءاً على 155 عضو متوفر البيانات', 'Based on 155 members with available data'),
+  note: l('بناءً على 155 عضو متوفر البيانات', 'Based on 155 members with available data'),
   cases: l('الحالات خلال العام:', 'Cases during the year:'),
-  newBoards: l('عدد المجالس المنتخبة الجديـدة', 'New elected boards'), boardResign: l('إستقالات أعضاء المجالس', 'Board member resignations'),
-  commResign: l('إستقالات أعضاء اللجان', 'Committee member resignations'), boardAppoint: l('التعيينات المباشرة لأعضاء المجالس', 'Direct board appointments'),
+  newBoards: l('عدد المجالس المنتخبة الجديـدة', 'New elected boards'), boardResign: l('استقالات أعضاء المجالس', 'Board member resignations'),
+  commResign: l('استقالات أعضاء اللجان', 'Committee member resignations'), boardAppoint: l('التعيينات المباشرة لأعضاء المجالس', 'Direct board appointments'),
   commAppoint: l('التعيينات المباشرة لأعضاء اللجان', 'Direct committee appointments'),
   term: l('دورة المجلس', 'Board term'), start: l('تاريخ البداية : 02/02/2024', 'Start date: 02/02/2024'), end: l('تاريخ النهاية : 01/02/2028', 'End date: 01/02/2028'),
   meetings: l('الاجتماعات:', 'Meetings:'),
   totalComp: l('إجمالي التعويضات', 'Total compensation'), boardAndComm: l('مجلس الإدارة واللجان التابعة', 'Board and committees'),
-  boardComp: l('تعويضات عضويات المجالس', 'Board membership compensation'), commComp: l('تعويضات عضويات  اللجان التابعة', 'Committee membership compensation'),
+  boardComp: l('تعويضات عضويات المجالس', 'Board membership compensation'), commComp: l('تعويضات عضويات اللجان التابعة', 'Committee membership compensation'),
   compTrend: l('تطور إجمالي التعويضات:', 'Total compensation trend:'), selected: l('أرقام مختارة:', 'Selected figures:'),
   chairComp: l('تعويضات رئيس مجلس الإدارة', 'Chairman compensation'), avgComp: l('معدل تعويضات عضو مجلس الإدارة', 'Average board member compensation'),
-  remComm: l('إجمالي تعويضات أعضاء لجان المكآفات والترشيحات', 'Total remuneration & nominations committee compensation'), execComm: l('اللجان التنفيذية', 'Executive committees'),
+  remComm: l('إجمالي تعويضات أعضاء لجان المكافآت والترشيحات', 'Total remuneration & nominations committee compensation'), execComm: l('اللجان التنفيذية', 'Executive committees'),
   avgMember: l('معدل تعويضات العضو', 'Average member compensation'),
 }
 
@@ -69,16 +69,16 @@ function Riyal({ v, white }: { v: string; white?: boolean }) {
   return <span className="dt-riyal">{v}<img loading="lazy" decoding="async" src={white ? '/assets/riyal-white.svg' : '/assets/riyal-primary.svg'} alt="" className="riyal" /></span>
 }
 
-function StackedBars({ data }: { data: { year: string; total: number }[] }) {
+function StackedBars({ data, currency }: { data: { year: string; total: number }[]; currency?: boolean }) {
   const max = 900
   return (
     <div className="dt-bars" dir="ltr">
-      <div className="dt-bars__axis">{[900, 800, 700, 600, 500].map((v) => <span key={v}>{v}$</span>)}<span>0</span></div>
+      <div className="dt-bars__axis">{[900, 800, 700, 600, 500].map((v) => <span key={v}>{v}</span>)}<span>0</span></div>
       <div className="dt-bars__plot">
         {data.map((d) => (
           <div key={d.year} className="dt-bars__col">
             <div className="dt-bars__stack" style={{ height: `${((d.total - 400) / (max - 400)) * 100}%` }}>
-              <em><Riyal v={String(d.total)} /></em>
+              <em>{currency ? <Riyal v={String(d.total)} /> : d.total}</em>
               <span style={{ flex: 1 }} /><span style={{ flex: 2.5 }} /><span style={{ flex: 2.5 }} /><span style={{ flex: 4 }} />
             </div>
             <small>{d.year}</small>
@@ -93,7 +93,7 @@ function Donut() {
   const { pick } = useLang()
   const segs = [
     { v: 4, c: '#3a7ccc', label: l('كندي', 'Canadian') }, { v: 8, c: '#ffc233', label: l('مصري', 'Egyptian') },
-    { v: 15, c: '#d6e6f7', label: l('غير محدد', 'Unspecified') }, { v: 15, c: '#cfd5dc', label: l('اخرى', 'Other') },
+    { v: 15, c: '#d6e6f7', label: l('غير محدد', 'Unspecified') }, { v: 15, c: '#cfd5dc', label: l('أخرى', 'Other') },
     { v: 5, c: '#8ab6e8', label: l('بريطاني', 'British') }, { v: 5, c: '#1f63b3', label: l('أمريكي', 'American') },
     { v: 3, c: '#1a4f8f', label: l('ألماني', 'German') },
   ]
@@ -262,7 +262,7 @@ function Compensation() {
           <div className="dt-amount"><Riyal v="1,200,000" /><span>{pick(t.chairComp)}</span></div>
           <div className="dt-amount"><Riyal v="950,000" /><span>{pick(t.avgComp)}</span></div>
         </Card>
-        <Card icon="/assets/icon-chart.svg" title={pick(t.compTrend)}><StackedBars data={years} /></Card>
+        <Card icon="/assets/icon-chart.svg" title={pick(t.compTrend)}><StackedBars data={years} currency /></Card>
       </div>
       <div className="dt-row dt-row--4">
         {[t.remComm, t.remComm, t.execComm, t.remComm].map((x, i) => (

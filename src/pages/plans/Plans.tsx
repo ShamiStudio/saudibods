@@ -9,7 +9,7 @@ const c = {
   title: { ar: 'الباقات والأسعار', en: 'Plans & pricing' },
   sub: { ar: 'مرونة في الخيارات، اختر الباقة التي تناسب احتياجاتك واستمتع بتجربة مصممة لتوفير الأداء الأمثل بأسعار تنافسية', en: 'Flexible options: choose the plan that fits your needs and enjoy an experience designed for optimal performance at competitive prices' },
   features: [
-    { icon: '/assets/icon-money-2.svg', title: { ar: 'إشتراكات سهلة وسريعة', en: 'Easy, fast subscriptions' }, desc: { ar: 'انضم خلال دقائق وابدأ الاستفادة فورًا دون أي تعقيدات أو التزامات طويلة الأمد.', en: 'Join in minutes and start benefiting right away, without complications or long-term commitments.' } },
+    { icon: '/assets/icon-money-2.svg', title: { ar: 'اشتراكات سهلة وسريعة', en: 'Easy, fast subscriptions' }, desc: { ar: 'انضم خلال دقائق وابدأ الاستفادة فورًا دون أي تعقيدات أو التزامات طويلة الأمد.', en: 'Join in minutes and start benefiting right away, without complications or long-term commitments.' } },
     { icon: '/assets/icon-support-2.svg', title: { ar: 'ميزات متقدمة لجميع الفئات', en: 'Advanced features for everyone' }, desc: { ar: 'سواء كنت فردًا أو شركة، ستجد أدوات مصممة لتعزيز إنتاجيتك وتحسين أدائك.', en: 'Whether you are an individual or a company, you will find tools designed to boost your productivity and performance.' } },
     { icon: '/assets/icon-sms-tracking.svg', title: { ar: 'تحديثات مستمرة', en: 'Continuous updates' }, desc: { ar: 'استمتع بأحدث التقنيات والميزات التي يتم تطويرها باستمرار لتقديم أفضل تجربة ممكنة.', en: 'Enjoy the latest technologies and features, continuously developed to deliver the best possible experience.' } },
   ],

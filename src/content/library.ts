@@ -20,7 +20,7 @@ export const libCategories: { id: string; icon: string; activeIcon?: string; nam
 
 export const libDoc = {
   title: { ar: 'رؤية حول مستقبل مجالس الإدارة في المملكة', en: 'A vision for the future of boards in the Kingdom' } as L,
-  excerpt: { ar: 'تتضمن خطط الجهات الرسمية المختصة في المملكة تعزيز دور مجالس الإدارة في الشركات بأنواعها ، وكذلك المنظمات الأهلية والجهات الحكومية ، ومن ذلك التعزيز المستهدف تبرز مسألة الدور المسند......', en: 'Plans by the competent authorities in the Kingdom include strengthening the role of boards in all types of companies, as well as non-profits and government entities. Within this targeted strengthening, the question of the assigned role stands out......' } as L,
+  excerpt: { ar: 'تتضمن خطط الجهات الرسمية المختصة في المملكة تعزيز دور مجالس الإدارة في الشركات بأنواعها، وكذلك المنظمات الأهلية والجهات الحكومية، ومن ذلك التعزيز المستهدف تبرز مسألة الدور المسند......', en: 'Plans by the competent authorities in the Kingdom include strengthening the role of boards in all types of companies, as well as non-profits and government entities. Within this targeted strengthening, the question of the assigned role stands out......' } as L,
   date: '22/03/2025',
 }
 

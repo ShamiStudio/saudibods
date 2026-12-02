@@ -13,7 +13,7 @@ const ar = {
   nav_guide: 'الدليل',
   nav_tools: 'الأدوات',
   nav_calendar: 'التقويم',
-  nav_plans: 'الباقات و الإشتراك',
+  nav_plans: 'الباقات والاشتراك',
   nav_contact: 'تواصل معنا',
   nav_advisory: 'خدماتنا الاستشارية',
   nav_channels: 'قنوات النشر',
