@@ -253,30 +253,6 @@ function AboutSection() {
   )
 }
 
-const dashPreview = {
-  title: { ar: 'لوحة بيانات مجالس سعودية', en: 'Saudi Councils Analytics' },
-  market: { ar: 'تاسي · نمو', en: 'TASI · Nomu' },
-  kpis: [
-    { v: '756', label: { ar: 'أعضاء المجالس', en: 'Board members' } },
-    { v: '364', label: { ar: 'شركة مدرجة', en: 'Listed companies' } },
-    { v: '88%', label: { ar: 'نسبة السعوديين', en: 'Saudi share' } },
-  ],
-  growthTitle: { ar: 'نمو الأعضاء السنوي', en: 'Annual member growth' },
-  years: [
-    { y: '2020', v: 590, h: 68 },
-    { y: '2021', v: 620, h: 74 },
-    { y: '2022', v: 680, h: 84 },
-    { y: '2023', v: 756, h: 100 },
-  ],
-  sectorTitle: { ar: 'التوزيع حسب القطاع', en: 'Distribution by sector' },
-  sectors: [
-    { name: { ar: 'الطاقة', en: 'Energy' }, pct: 82 },
-    { name: { ar: 'البنوك', en: 'Banks' }, pct: 74 },
-    { name: { ar: 'التجزئة', en: 'Retail' }, pct: 61 },
-    { name: { ar: 'التأمين', en: 'Insurance' }, pct: 48 },
-  ],
-}
-
 function DataSection() {
   const { pick, t } = useLang()
   return (
@@ -288,48 +264,7 @@ function DataSection() {
           <Link to="/data" className="btn btn--white"><span>{t('learnMore')}</span></Link>
         </div>
         <div className="data-card__visual">
-          <div className="data-card__dash data-dash" aria-label={pick(dashPreview.title)}>
-            <div className="data-dash__head">
-              <span className="data-dash__brand">{pick(dashPreview.title)}</span>
-              <span className="data-dash__pill">{pick(dashPreview.market)}</span>
-            </div>
-            <div className="data-dash__kpis">
-              {dashPreview.kpis.map((k, i) => (
-                <div key={i} className="data-dash__kpi">
-                  <strong>{k.v}</strong>
-                  <span>{pick(k.label)}</span>
-                </div>
-              ))}
-            </div>
-            <div className="data-dash__panels">
-              <div className="data-dash__panel">
-                <span className="data-dash__ptitle">{pick(dashPreview.growthTitle)}</span>
-                <div className="data-dash__bars" dir="ltr">
-                  {dashPreview.years.map((item) => (
-                    <div key={item.y} className="data-dash__col">
-                      <span className="data-dash__val">{item.v}</span>
-                      <div className="data-dash__bar" style={{ height: `${item.h}%` }} />
-                      <small>{item.y}</small>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="data-dash__panel">
-                <span className="data-dash__ptitle">{pick(dashPreview.sectorTitle)}</span>
-                <div className="data-dash__sectors">
-                  {dashPreview.sectors.map((s, i) => (
-                    <div key={i} className="data-dash__srow">
-                      <div className="data-dash__smeta">
-                        <span>{pick(s.name)}</span>
-                        <b>{s.pct}%</b>
-                      </div>
-                      <span className="data-dash__strack"><span style={{ width: `${s.pct}%` }} /></span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+          <img loading="lazy" decoding="async" className="data-card__dash" src="/assets/dashboard-analytics.webp" alt="" />
           <span className="float-badge float-badge--top">
             <img loading="lazy" decoding="async" src="/assets/icon-chart.svg" alt="" width={22} height={22} />
             {pick(data.badge1)}
