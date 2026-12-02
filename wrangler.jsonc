@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflare Workers static assets — serves the Vite build in ./dist as a single-page app.
+  // Change "name" if the Worker must have another name (it also sets the *.workers.dev address).
+  "name": "saudibods-website",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths (e.g. /news/featured on refresh) return index.html with status 200 so React Router can handle them.
+    "not_found_handling": "single-page-application"
+  }
+  // Add the custom domain ONLY after the owner approves the cut-over (see AGENT-HANDOFF.md):
+  // "routes": [{ "pattern": "saudibods.com", "custom_domain": true }]
+}

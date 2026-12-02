@@ -22,13 +22,12 @@ npm run lint
 ```
 
 ## النشر
-ارفع محتويات `dist/`. الموقع SPA، فيجب إعادة توجيه كل المسارات إلى `index.html`. الإعدادات جاهزة:
-- **Netlify:** `public/_redirects` (ينسخ إلى dist تلقائياً)
-- **Vercel:** `vercel.json` في الجذر (يتضمن cache طويل للـ assets)
-- **Apache / cPanel:** `public/.htaccess` (rewrite + ضغط + cache)
-- **Nginx:** `try_files $uri /index.html;`
+**الهدف الأساسي: Cloudflare Workers (static assets).** الإعداد جاهز: `wrangler.jsonc` (يخدم `dist/` مع SPA fallback)، `public/_headers` (headers أمنية)، `public/_redirects` (تحويلات 301 من روابط الموقع القديم). الأمر: `npm run deploy`، أو ربط المستودع مع Workers Builds (نشر تلقائي وروابط معاينة لكل PR). الخطوات الكاملة ومعها GitHub في [`../AGENT-HANDOFF.md`](../AGENT-HANDOFF.md).
 
-متطلبات الاستضافة: HTTPS، وضغط gzip/brotli. الملفات المبنية بأسماء hash فيمكن تخزينها سنة (immutable)، و`index.html` بدون cache.
+بدائل: Vercel (`vercel.json`)، Apache/cPanel (`public/.htaccess`)، Nginx (`try_files $uri /index.html;`)، Netlify (`/* /index.html 200` في `_redirects` بدل ملف الحالي).
+CI: `.github/workflows/ci.yml` يشغّل lint + build على كل PR.
+
+متطلبات الاستضافة: HTTPS وضغط. `index.html` بدون cache، والملفات المبنية بأسماء hash.
 
 ## بنية المجلدات
 ```
@@ -48,10 +47,14 @@ src/
   hooks/                  useSwipe, useDragScroll, useReveal
   utils/readTime.ts
 public/
+  _headers / _redirects   إعدادات Cloudflare (headers + تحويلات الروابط القديمة)
   assets/                 كل الصور (WebP) والأيقونات (SVG)
   files/                  ملف PDF نموذجي (مؤقت)
   favicon.* / icon-*.png / og-image.jpg / manifest.webmanifest / robots.txt
-handoff/                  هذه الحزمة
+handoff/                  هذه الحزمة (backlog-issues.md = المهام للمبرمجين)
+.github/                  CI + قوالب PR/Issues
+wrangler.jsonc            إعداد Cloudflare
+AGENT-HANDOFF.md          تعليمات وكيل الذكاء الاصطناعي للنشر والتسليم
 ```
 
 ## اللغة واتجاه الكتابة

@@ -1,0 +1,25 @@
+# OPTIONAL manual deploy from GitHub Actions.
+# The recommended path is Cloudflare "Workers Builds" (Git integration, see AGENT-HANDOFF.md) which needs no secrets here.
+# Use this workflow only if you prefer deploying from GitHub. Requires repository secrets:
+#   CLOUDFLARE_API_TOKEN  (token with "Workers Scripts: Edit" permission)
+#   CLOUDFLARE_ACCOUNT_ID
+name: Deploy to Cloudflare (manual)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

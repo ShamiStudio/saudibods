@@ -14,12 +14,12 @@ npm run dev        # http://localhost:5173  (أضف ?lang=en للإنجليزي)
 ```bash
 npm run build      # الناتج في مجلد dist/
 npm run preview    # معاينة نسخة الإنتاج على http://localhost:4173
+npm run deploy     # بناء + نشر على Cloudflare (Workers static assets)
 ```
-ارفع محتويات `dist/` إلى أي استضافة. إعدادات التوجيه (حتى تعمل الروابط الداخلية عند التحديث) جاهزة:
-- **Netlify**: ملف `_redirects` داخل dist.
-- **Vercel**: ملف `vercel.json` في جذر المشروع.
-- **cPanel / Apache**: ملف `.htaccess` داخل dist.
-- **Nginx**: أضف `try_files $uri /index.html;`
+- **Cloudflare (الهدف الأساسي):** الإعداد جاهز في `wrangler.jsonc` (SPA fallback)، والـ headers في `public/_headers`، وتحويلات الروابط القديمة في `public/_redirects`. خطوات النشر الكاملة والتسليم لـ GitHub في [`AGENT-HANDOFF.md`](AGENT-HANDOFF.md).
+- **GitHub Actions:** `.github/workflows/ci.yml` (lint + build على كل PR)، و`deploy-cloudflare.yml` (نشر يدوي اختياري).
+- **استضافات أخرى:** `vercel.json` (Vercel)، `.htaccess` (Apache/cPanel)، Nginx: `try_files $uri /index.html;`، Netlify: أضف `/* /index.html 200` في `_redirects`.
+- **تنبيه:** لا تربط النطاق saudibods.com بالموقع الجديد إلا بموافقة المالك (النطاق يخدم الموقع القديم حالياً).
 
 ## الأداء
 - كل الصور WebP (حجم الأصول ~2MB بدل 80MB)، والأصلية محفوظة في `assets-source/` (لا تُنشر).

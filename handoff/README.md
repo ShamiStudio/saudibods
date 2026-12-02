@@ -11,7 +11,9 @@
 | [04-interactions-and-states.md](04-interactions-and-states.md) | كل زر وتفاعل وحالة، وما هو تجريبي | QA / المطور |
 | [05-backend-integration.md](05-backend-integration.md) | ما يحتاجه الباك إند: نماذج البيانات، الـ endpoints، رفع الملفات | مطور الباك إند |
 | [06-qa-and-launch-checklist.md](06-qa-and-launch-checklist.md) | ما تم اختباره، وقائمة ما قبل الإطلاق | QA / مدير المشروع |
+| [backlog-issues.md](backlog-issues.md) | قائمة مهام المبرمجين (تُنشأ كـ GitHub Issues) | المبرمجون / مدير المشروع |
 | [design-tokens.json](design-tokens.json) | الـ tokens بصيغة JSON | المصمم / المطور |
+| [../AGENT-HANDOFF.md](../AGENT-HANDOFF.md) | تعليمات وكيل الذكاء الاصطناعي: GitHub + Cloudflare + التسليم | وكيل الذكاء الاصطناعي |
 
 **Figma:** https://www.figma.com/design/yUkfwm4WRg86G1rfBVVIGt (صفحة «✨Final UI»)
 

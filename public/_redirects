@@ -1,1 +1,11 @@
-/*    /index.html   200
+# Permanent redirects from the previous saudibods.com URL structure (keeps old links and SEO working after cut-over).
+# Cloudflare Workers static assets reads this file. Do NOT add a catch-all "/* /index.html 200" rule —
+# SPA fallback is already handled by "not_found_handling" in wrangler.jsonc.
+/news/onenews/:id        /news/:id        301
+/directory               /guide           301
+/tools_and_solutions     /tools           301
+/statistics_board        /data            301
+/about_majales           /about           301
+/whatsapp-channel        /channels        301
+/signup                  /sign-up         301
+/packages                /plans           301
